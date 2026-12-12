@@ -1,0 +1,26 @@
+title: Toleranz
+order: 3
+
+variables:
+  R_max: { tex: 'R_{max}', name: 'größter Widerstandswert', unit: ohm }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  tol: { tex: 'tol', name: 'Toleranz', unit: percent }
+  R_min: { tex: 'R_{min}', name: 'kleinster Widerstandswert', unit: ohm }
+
+formulas:
+  - id: resistance-max
+    name: Größter Widerstandswert
+    formula: '«R_max» = «R» \cdot \left(1 + \frac{«tol»}{100}\right)'
+    description: 'Obere Grenze, die ein Widerstand mit Nennwert R und Toleranz haben darf.'
+    rearrangements:
+      - tex: '«R» = \frac{«R_max»}{1 + \frac{«tol»}{100}}'
+        text: 'Nennwert aus dem Höchstwert'
+    related: electronics-theory/resistance
+  - id: resistance-min
+    name: Kleinster Widerstandswert
+    formula: '«R_min» = «R» \cdot \left(1 - \frac{«tol»}{100}\right)'
+    description: 'Untere Grenze, die ein Widerstand mit Nennwert R und Toleranz haben darf.'
+    rearrangements:
+      - tex: '«R» = \frac{«R_min»}{1 - \frac{«tol»}{100}}'
+        text: 'Nennwert aus dem Mindestwert'
+    related: electronics-theory/resistance

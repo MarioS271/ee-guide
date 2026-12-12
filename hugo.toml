@@ -1,0 +1,72 @@
+baseURL = '/'
+title = 'EE Guide'
+defaultContentLanguage = 'de'
+locale = 'de-AT'
+enableInlineShortcodes = false
+
+[module]
+  [[module.imports]]
+    path = 'github.com/imfing/hextra'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# LaTeX: $$ ... $$ for blocks, \( ... \) and $ ... $ inline
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+
+[menu]
+  [[menu.main]]
+    name = 'Elektronik-Theorie'
+    pageRef = '/electronics-theory'
+    weight = 1
+  [[menu.main]]
+    name = 'Digitaltechnik'
+    pageRef = '/digital-technology'
+    weight = 2
+  [[menu.main]]
+    name = 'Netzwerktechnik'
+    pageRef = '/network-technology'
+    weight = 3
+  [[menu.main]]
+    name = 'Formelsammlung'
+    pageRef = '/formulas'
+    weight = 4
+  [[menu.main]]
+    name = 'Bauteile'
+    pageRef = '/components'
+    weight = 5
+  [[menu.main]]
+    name = 'Suche'
+    weight = 6
+    [menu.main.params]
+      type = 'search'
+  [[menu.main]]
+    name = 'Design'
+    weight = 7
+    [menu.main.params]
+      type = 'theme-toggle'
+
+[params.navbar]
+  displayTitle = true
+  displayLogo = true
+  width = 'full'   # title and menu sit at the window edges
+  [params.navbar.logo]
+    path = 'favicon.svg'
+    width = 26
+    height = 26
+
+[params.footer]
+  displayPoweredBy = false
+
+# The light/dark switch lives in the navbar (menu.main), not at the bottom of the page
+[params.theme]
+  displayToggle = false
+
+# No "on this page" column on the right
+[cascade]
+  [cascade.params]
+    toc = false

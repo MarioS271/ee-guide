@@ -1,0 +1,7 @@
+{{- /* Address of a page in content/digital-technology: [Text]({{< digital-technology "file-name-without-number" >}}) */ -}}
+{{- $target := partial "theory-page.html" (printf "%s/%s" .Name (.Get 0)) -}}
+{{- if $target -}}
+{{- $target.RelPermalink -}}
+{{- else -}}
+{{- errorf "%s: there is no page %q (%s)" .Name (.Get 0) .Position -}}
+{{- end -}}

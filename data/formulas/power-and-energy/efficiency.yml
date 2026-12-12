@@ -1,0 +1,30 @@
+title: Wirkungsgrad
+order: 3
+
+variables:
+  eta: { tex: '\eta', name: 'Wirkungsgrad', unit: none }
+  P_use: { tex: 'P_{nutz}', name: 'Nutzleistung', unit: watt }
+  P_in: { tex: 'P_{zu}', name: 'zugeführte Leistung', unit: watt }
+  P_loss: { tex: 'P_V', name: 'Verlustleistung', unit: watt }
+
+formulas:
+  - id: efficiency
+    name: Wirkungsgrad
+    formula: '«eta» = \frac{«P_use»}{«P_in»}'
+    description: 'Anteil der zugeführten Leistung, der genutzt wird. Er ist immer kleiner als 1 (100 %).'
+    rearrangements:
+      - tex: '«P_use» = «eta» \cdot «P_in»'
+        text: 'nutzbare Leistung'
+      - tex: '«P_in» = \frac{«P_use»}{«eta»}'
+        text: 'nötige zugeführte Leistung'
+    related: electronics-theory/power-and-energy
+  - id: power-loss
+    name: Verlustleistung
+    formula: '«P_loss» = «P_in» - «P_use»'
+    description: 'Der nicht genutzte Teil der Leistung, meist Wärme oder Reibung.'
+    rearrangements:
+      - tex: '«P_in» = «P_use» + «P_loss»'
+        text: 'zugeführte Leistung'
+      - tex: '«P_use» = «P_in» - «P_loss»'
+        text: 'Nutzleistung'
+    related: electronics-theory/power-and-energy

@@ -1,0 +1,46 @@
+title: Widerstand und Leitwert
+order: 2
+
+variables:
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  G: { tex: 'G', name: 'Leitwert', unit: siemens }
+  l: { tex: 'l', name: 'Leiterlänge', unit: meter }
+  gamma: { tex: '\gamma', name: 'Leitfähigkeit', unit: siemens_meter_per_square_millimeter }
+  A: { tex: 'A', name: 'Leiterquerschnitt', unit: square_millimeter }
+
+formulas:
+  - id: ohms-law
+    name: Ohmsches Gesetz
+    formula: '«U» = «R» \cdot «I»'
+    description: 'Bei einem ohmschen Widerstand ist die Spannung proportional zum Strom.'
+    rearrangements:
+      - tex: '«I» = \frac{«U»}{«R»}'
+        text: 'Strom durch den Widerstand'
+      - tex: '«R» = \frac{«U»}{«I»}'
+        text: 'Widerstand aus Messwerten'
+      - tex: '«I» = «G» \cdot «U»'
+        text: 'mit dem Leitwert statt dem Widerstand'
+    related: electronics-theory/ohms-law
+  - id: conductance
+    name: Leitwert
+    formula: '«G» = \frac{1}{«R»}'
+    description: 'Der Leitwert gibt an, wie gut etwas leitet. Großer Widerstand bedeutet kleinen Leitwert.'
+    rearrangements:
+      - tex: '«R» = \frac{1}{«G»}'
+        text: 'Widerstand aus dem Leitwert'
+    related: electronics-theory/ohms-law
+  - id: conductor-resistance
+    name: Leiterwiderstand
+    formula: '«R» = \frac{«l»}{«gamma» \cdot «A»}'
+    description: 'Der Widerstand eines Leiters wächst mit der Länge und sinkt mit Querschnitt und Leitfähigkeit.'
+    rearrangements:
+      - tex: '«l» = «R» \cdot «gamma» \cdot «A»'
+        text: 'Länge eines Leiters'
+      - tex: '«A» = \frac{«l»}{«gamma» \cdot «R»}'
+        text: 'nötiger Querschnitt'
+      - tex: '«gamma» = \frac{«l»}{«R» \cdot «A»}'
+        text: 'Leitfähigkeit des Materials'
+    related: electronics-theory/resistance
+    keywords: Kabel Leitung

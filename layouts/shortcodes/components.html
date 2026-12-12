@@ -1,0 +1,19 @@
+{{- /* One grid of square tiles (circuit symbol and name) per category, from data/components.yml.
+       A click on a tile copies the SVG source of its symbol. */ -}}
+{{- range hugo.Data.components }}
+<h2 class="category" id="{{ anchorize .category }}">{{ .category }}</h2>
+<div class="components not-prose">
+  {{- range .components }}
+  {{- $svg := resources.Get (printf "symbols/%s.svg" .symbol) }}
+  {{- if not $svg }}{{ errorf "data/components.yml: assets/symbols/%s.svg is missing" .symbol }}{{ end }}
+  <button type="button" class="component">
+    <span class="hint" aria-live="polite">Click to copy SVG</span>
+    {{- $svg.Content | safeHTML -}}
+    <span class="name">{{ .name }}</span>
+  </button>
+  {{- end }}
+</div>
+{{- end }}
+{{- with resources.Get "js/components.js" | minify }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{- end }}

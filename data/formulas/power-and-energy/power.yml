@@ -1,0 +1,28 @@
+title: Leistung
+order: 1
+
+variables:
+  P: { tex: 'P', name: 'Leistung', unit: watt }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+
+formulas:
+  - id: power
+    name: Elektrische Leistung
+    formula: '«P» = «U» \cdot «I»'
+    description: 'Leistung eines Verbrauchers. 1 W ist 1 A bei 1 V. Die zulässige Leistung eines Widerstands darf nicht überschritten werden.'
+    rearrangements:
+      - tex: '«P» = «I»^2 \cdot «R»'
+        text: 'Spannung unbekannt: U = R · I eingesetzt'
+      - tex: '«P» = \frac{«U»^2}{«R»}'
+        text: 'Strom unbekannt: I = U / R eingesetzt'
+      - tex: '«U» = \frac{«P»}{«I»}'
+        text: 'Spannung'
+      - tex: '«I» = \frac{«P»}{«U»}'
+        text: 'Strom'
+      - tex: '«U» = \sqrt{«P» \cdot «R»}'
+        text: 'höchste Spannung an einem Widerstand'
+      - tex: '«I» = \sqrt{\frac{«P»}{«R»}}'
+        text: 'höchster Strom durch einen Widerstand'
+    related: electronics-theory/power-and-energy

@@ -1,0 +1,24 @@
+title: Arbeit
+order: 2
+
+variables:
+  W: { tex: 'W', name: 'Arbeit (Energie)', unit: watt_second }
+  P: { tex: 'P', name: 'Leistung', unit: watt }
+  t: { tex: 't', name: 'Zeit', unit: second }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+
+formulas:
+  - id: work
+    name: Elektrische Arbeit
+    formula: '«W» = «P» \cdot «t»'
+    description: 'Arbeit wird verrichtet, wenn eine Leistung über eine Zeit wirkt. Gilt für konstante Leistung.'
+    rearrangements:
+      - tex: '«W» = «U» \cdot «I» \cdot «t»'
+        text: 'mit Spannung und Strom'
+      - tex: '«P» = \frac{«W»}{«t»}'
+        text: 'Leistung'
+      - tex: '«t» = \frac{«W»}{«P»}'
+        text: 'Zeit'
+    related: electronics-theory/power-and-energy
+    keywords: Energie

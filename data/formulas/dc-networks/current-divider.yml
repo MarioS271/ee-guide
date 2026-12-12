@@ -1,0 +1,23 @@
+title: Stromteiler
+order: 4
+
+variables:
+  I1: { tex: 'I_1', name: 'Teilstrom 1', unit: ampere }
+  I_total: { tex: 'I_g', name: 'Gesamtstrom', unit: ampere }
+  R2: { tex: 'R_2', name: 'Widerstand 2', unit: ohm }
+  R1: { tex: 'R_1', name: 'Widerstand 1', unit: ohm }
+  I2: { tex: 'I_2', name: 'Teilstrom 2', unit: ampere }
+
+formulas:
+  - id: current-divider
+    name: Stromteiler
+    formula: '«I1» = «I_total» \cdot \frac{«R2»}{«R1» + «R2»}'
+    description: 'Der Gesamtstrom teilt sich auf zwei parallele Widerstände auf. Im Zähler steht der jeweils andere Widerstand.'
+    rearrangements:
+      - tex: '«I2» = «I_total» \cdot \frac{«R1»}{«R1» + «R2»}'
+        text: 'Strom durch den anderen Widerstand'
+      - tex: '\frac{«I1»}{«I2»} = \frac{«R2»}{«R1»}'
+        text: 'Verhältnis der Teilströme'
+      - tex: '«I_total» = «I1» \cdot \frac{«R1» + «R2»}{«R2»}'
+        text: 'Gesamtstrom'
+    related: electronics-theory/current-divider

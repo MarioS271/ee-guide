@@ -1,0 +1,18 @@
+{{- /* Clickable cards for all pages below this section, one heading per knowledge level.
+       Grouped by hand: GroupByParam returns nothing for the integer value "level". */ -}}
+{{- $pages := .Page.RegularPagesRecursive.ByWeight -}}
+{{- $levels := slice -}}
+{{- range $pages }}{{ $levels = $levels | append (int (.Params.level | default 0)) }}{{ end -}}
+{{- range $level := sort (uniq $levels) }}
+{{- if $level }}
+<h2 class="category" id="level-{{ $level }}">Stufe {{ $level }}</h2>
+{{- end }}
+<div class="cards not-prose">
+  {{- range $pages }}
+  {{- if eq (int (.Params.level | default 0)) $level }}
+  <a class="card{{ if $level }} leveled level-{{ $level }}{{ end }}" href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}
+{{- if not $pages }}<p>Keine Seiten.</p>{{ end }}

@@ -1,0 +1,7 @@
+{{- /* Inlines assets/circuits/<name>.svg so that the lines follow the text colour (light/dark). */ -}}
+{{- $name := .Get 0 -}}
+{{- with resources.Get (printf "circuits/%s.svg" $name) -}}
+<figure class="circuit">{{ .Content | safeHTML }}</figure>
+{{- else -}}
+{{- errorf "Circuit %q is missing in assets/circuits/ (%s)" $name .Position -}}
+{{- end -}}

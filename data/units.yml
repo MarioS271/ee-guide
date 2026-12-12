@@ -1,0 +1,16 @@
+# Every unit once: symbol (shown on hover) and name. Variables refer to these keys.
+none: { symbol: '1', name: 'ohne Einheit' }
+percent: { symbol: '%', name: 'Prozent' }
+second: { symbol: 's', name: 'Sekunde' }
+meter: { symbol: 'm', name: 'Meter' }
+millimeter: { symbol: 'mm', name: 'Millimeter' }
+square_millimeter: { symbol: 'mm²', name: 'Quadratmillimeter' }
+ampere: { symbol: 'A', name: 'Ampere' }
+volt: { symbol: 'V', name: 'Volt' }
+ohm: { symbol: 'Ω', name: 'Ohm' }
+siemens: { symbol: 'S', name: 'Siemens' }
+coulomb: { symbol: 'C', name: 'Coulomb' }
+watt: { symbol: 'W', name: 'Watt' }
+watt_second: { symbol: 'Ws', name: 'Wattsekunde' }
+ampere_per_square_millimeter: { symbol: 'A/mm²', name: 'Ampere pro Quadratmillimeter' }
+siemens_meter_per_square_millimeter: { symbol: 'Sm/mm²', name: 'Siemens mal Meter pro Quadratmillimeter' }

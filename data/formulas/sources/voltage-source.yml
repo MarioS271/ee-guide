@@ -1,0 +1,56 @@
+title: Reale Spannungsquelle
+order: 1
+
+variables:
+  U_src: { tex: 'U_q', name: 'Quellenspannung', unit: volt }
+  U_int: { tex: 'U_i', name: 'Spannung am Innenwiderstand', unit: volt }
+  U_out: { tex: 'U_a', name: 'Ausgangsspannung (Klemmenspannung)', unit: volt }
+  I_load: { tex: 'I_a', name: 'Laststrom', unit: ampere }
+  R_int: { tex: 'R_i', name: 'Innenwiderstand', unit: ohm }
+  R_load: { tex: 'R_a', name: 'Lastwiderstand', unit: ohm }
+  I_sc: { tex: 'I_{KS}', name: 'Kurzschlussstrom', unit: ampere }
+
+formulas:
+  - id: source-voltage
+    name: Quellenspannung
+    formula: '«U_src» = «U_int» + «U_out»'
+    description: 'Eine reale Spannungsquelle ist eine ideale Quelle mit einem Innenwiderstand in Serie.'
+    rearrangements:
+      - tex: '«U_out» = «U_src» - «U_int»'
+        text: 'Klemmenspannung unter Last'
+      - tex: '«U_int» = «U_src» - «U_out»'
+        text: 'Verlust am Innenwiderstand'
+    related: electronics-theory/voltage-sources
+    keywords: Klemmenspannung
+  - id: internal-voltage
+    name: Spannung am Innenwiderstand
+    formula: '«U_int» = «I_load» \cdot «R_int»'
+    description: 'Der Laststrom erzeugt am Innenwiderstand einen Spannungsabfall.'
+    rearrangements:
+      - tex: '«R_int» = \frac{«U_int»}{«I_load»}'
+        text: 'Innenwiderstand aus Messwerten'
+      - tex: '«I_load» = \frac{«U_int»}{«R_int»}'
+        text: 'Laststrom'
+    related: electronics-theory/voltage-sources
+  - id: load-current
+    name: Laststrom
+    formula: '«I_load» = \frac{«U_src»}{«R_int» + «R_load»}'
+    description: 'Innen- und Lastwiderstand liegen in Serie an der Quellenspannung.'
+    rearrangements:
+      - tex: '«U_src» = «I_load» \cdot («R_int» + «R_load»)'
+        text: 'Quellenspannung'
+      - tex: '«R_load» = \frac{«U_src»}{«I_load»} - «R_int»'
+        text: 'Lastwiderstand'
+      - tex: '«R_int» = \frac{«U_src»}{«I_load»} - «R_load»'
+        text: 'Innenwiderstand'
+    related: electronics-theory/voltage-sources
+  - id: short-circuit-current
+    name: Kurzschlussstrom
+    formula: '«I_sc» = \frac{«U_src»}{«R_int»}'
+    description: 'Strom bei kurzgeschlossenen Klemmen, nur der Innenwiderstand begrenzt ihn.'
+    rearrangements:
+      - tex: '«R_int» = \frac{«U_src»}{«I_sc»}'
+        text: 'Innenwiderstand'
+      - tex: '«U_src» = «I_sc» \cdot «R_int»'
+        text: 'Quellenspannung'
+    related: electronics-theory/voltage-sources

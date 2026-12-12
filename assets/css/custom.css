@@ -1,0 +1,291 @@
+.circuit { display: flex; justify-content: center; margin: 1.5rem 0; }
+.circuit svg { width: 100%; max-width: 26rem; height: auto; }
+
+.formulas input {
+  width: 100%; margin: 1rem 0; padding: .6rem .9rem; font-size: 1rem;
+  border: 1px solid rgb(128 128 128 / .4); border-radius: .5rem; background: transparent;
+}
+.formulas h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 .5rem; }
+.formulas section { margin-bottom: 2.5rem; overflow-x: auto; }
+.formulas section table { min-width: 28rem; }
+.formulas table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.formulas .c-name { width: 34%; }
+.formulas .c-formula { width: 44%; }
+.formulas .c-related { width: 22%; }
+.formulas th, .formulas td {
+  border: 1px solid rgb(128 128 128 / .3); padding: .6rem .8rem; text-align: left; vertical-align: top;
+}
+.formulas .group th { background: rgb(128 128 128 / .15); }
+.formulas td:nth-child(1) { font-weight: 600; }
+.formulas td:nth-child(3) { font-size: .9rem; }
+.formulas td:nth-child(3) a { display: block; text-decoration: underline; }
+
+.home { text-align: center; }
+/* Always three tiles above two, centred: six columns, each tile spans two. The tiles shrink with
+   the available width. */
+.tiles {
+  container-type: inline-size; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.5rem, 3vw, 2rem); max-width: 46rem; margin: 3rem auto;
+}
+.tile {
+  grid-column: span 2; aspect-ratio: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8%;
+  border: 1px solid rgb(128 128 128 / .35); border-radius: 1rem; padding: .25rem;
+  font-size: clamp(.65rem, 2.6cqi, 1.2rem); font-weight: 600; text-align: center; overflow-wrap: anywhere; hyphens: auto;
+  transition: border-color .15s, transform .15s;
+}
+.tile:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+.tile:hover { border-color: currentColor; transform: translateY(-4px); }
+.tile svg { width: 50%; height: 50%; }
+
+.category { font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card {
+  display: flex; flex-direction: column; gap: .4rem; padding: 1.25rem;
+  border: 1px solid rgb(128 128 128 / .35); border-radius: .75rem; transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: currentColor; transform: translateY(-3px); }
+.card span { font-size: .9rem; opacity: .75; }
+.cards p { opacity: .6; }
+.formulas section tbody tr[data-search] { cursor: pointer; }
+.formulas section tbody tr[data-search]:hover { background: rgb(128 128 128 / .08); }
+.formulas .open { font: inherit; text-align: left; cursor: pointer; }
+
+#formula-popup {
+  position: fixed; inset: 0; margin: auto; width: min(42rem, 94vw); overflow: hidden;
+  padding: 0; border: 1px solid rgb(128 128 128 / .4); border-radius: 1rem;
+  background: var(--popup-bg); color: inherit; --popup-bg: #fff;
+}
+.dark #formula-popup { --popup-bg: #18181b; color: #f4f4f5; }
+#formula-popup::backdrop { background: rgb(0 0 0 / .55); }
+html:has(#formula-popup[open]) { overflow: hidden; }
+/* The room for the scrollbar stays reserved, so nothing moves while the popup locks scrolling */
+html { scrollbar-gutter: stable; }
+#formula-popup .close {
+  position: sticky; top: -1.25rem; z-index: 2; float: right; margin: -1.25rem -1.25rem 0 .5rem;
+  width: 2.25rem; height: 2.25rem; background: var(--popup-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; line-height: 1; border-radius: .5rem; cursor: pointer; transition: background .15s;
+}
+#formula-popup .close:hover { background: color-mix(in srgb, var(--popup-bg), gray 30%); }
+#formula-popup:focus { outline: none; }
+#formula-popup h2 { font-size: 1.35rem; font-weight: 700; margin: 0; }
+#formula-popup h3 { font-weight: 700; margin: 1.5rem 0 .5rem; }
+#formula-popup .large { font-size: 1.9rem; text-align: center; padding: 2rem 0 1.5rem; }
+#formula-popup .rearrangements li {
+  display: grid; grid-template-columns: minmax(12rem, 1fr) 1fr; gap: 1rem; align-items: center;
+  padding: .7rem 0; border-top: 1px solid rgb(128 128 128 / .25);
+}
+#formula-popup .rearrangements span.note { font-size: .9rem; opacity: .75; }
+#formula-popup .units { width: 100%; border-collapse: collapse; }
+#formula-popup .units td { border-top: 1px solid rgb(128 128 128 / .25); padding: .4rem .5rem; }
+@media (max-width: 30rem) { #formula-popup .rearrangements li { grid-template-columns: 1fr; gap: .3rem; } }
+
+/* Variable inside a formula: hovering fades in its unit instead of the symbol */
+#formula-popup .formula-view { position: relative; }
+#formula-popup span.formula-view { display: inline-block; }
+#formula-popup [data-var] { position: relative; display: inline-block; transition: margin .2s; }
+#formula-popup [data-var] > * { transition: opacity .2s; }
+#formula-popup .unit {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  font-family: system-ui, sans-serif; font-weight: 600; line-height: 1; font-style: normal; color: #2563eb; opacity: 0; pointer-events: none;
+}
+.dark #formula-popup .unit { color: #60a5fa; }
+#formula-popup .shows-unit > * { opacity: 0; }
+#formula-popup .shows-unit > .unit { opacity: 1; }
+#formula-popup .hit { position: absolute; z-index: 1; cursor: none; }
+#formula-popup table.units { table-layout: auto; min-width: 0; }
+#formula-popup .units td { border-width: 1px 0 0; font-size: 1rem; font-weight: 400; }
+
+/* The body scrolls, the dialog clips the scrollbar at its rounded corners */
+#formula-popup .body { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; padding: 2rem; }
+#formula-popup .body::-webkit-scrollbar { width: 9px; }
+#formula-popup .body::-webkit-scrollbar-track { background: transparent; }
+#formula-popup .body::-webkit-scrollbar-thumb {
+  background: rgb(128 128 128 / .55) content-box; border: solid transparent; border-width: 0 3px 0 2px; border-radius: 9px;
+}
+/* Firefox only knows the standard properties */
+@supports not selector(::-webkit-scrollbar) {
+  #formula-popup .body { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .55) transparent; }
+}
+
+/* Voltages are blue, currents are red. Labels follow the colour of their arrow. */
+.circuit .voltage { stroke: #2563eb; }
+.circuit .voltage text { fill: #2563eb; }
+.circuit .current { stroke: #dc2626; }
+.circuit .current text { fill: #dc2626; }
+.dark .circuit .voltage { stroke: #60a5fa; }
+.dark .circuit .voltage text { fill: #60a5fa; }
+.dark .circuit .current { stroke: #f87171; }
+.dark .circuit .current text { fill: #f87171; }
+
+/* Knowledge level colours: green, blue, violet, orange with rising level */
+.level, .leveled { --level: #ea580c; }
+.level-1 { --level: #16a34a; }
+.level-2 { --level: #2563eb; }
+.level-3 { --level: #9333ea; }
+.dark .level, .dark .leveled { --level: #fb923c; }
+.dark .level-1 { --level: #4ade80; }
+.dark .level-2 { --level: #60a5fa; }
+.dark .level-3 { --level: #c084fc; }
+/* The frame is drawn as a shadow: it can grow from 2px to 3px without shifting the content */
+.card.leveled {
+  border: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--level) 35%, transparent);
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.card.leveled:hover { box-shadow: 0 0 0 3px var(--level); }
+.level {
+  display: inline-block; padding: .1rem .6rem; border-radius: .3rem;
+  border: 1px solid var(--level); color: var(--level); font-size: .75rem; font-weight: 600;
+}
+.page-level { text-align: center; margin: .75rem 0 3rem; }
+
+/* Collapsible level groups in the sidebar, chevron on the right */
+.sidebar-group summary {
+  display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer;
+  padding: .4rem .5rem; border-radius: .25rem; font-size: .875rem; font-weight: 700; color: var(--level);
+}
+.sidebar-group summary::-webkit-details-marker { display: none; }
+.sidebar-group summary:hover { background: rgb(128 128 128 / .12); }
+.sidebar-group summary::after {
+  content: ""; width: .4rem; height: .4rem; margin-right: .25rem;
+  border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); transition: transform .2s;
+}
+.sidebar-group[open] summary::after { transform: rotate(135deg); }
+.sidebar-group > ul { margin: .25rem 0 0 .75rem; padding-left: .5rem; border-left: 1px solid rgb(128 128 128 / .25); }
+
+/* Related link: takes the colour of the target page's knowledge level on hover */
+.formulas td a { transition: color .2s; }
+.formulas td a.leveled:hover { color: var(--level); }
+
+/* Component reference */
+.components { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.component {
+  position: relative; overflow: hidden; cursor: pointer; font: inherit; color: inherit; background: none;
+  aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .75rem; border: 1px solid rgb(128 128 128 / .35); border-radius: .75rem; transition: border-color .15s, transform .15s;
+}
+.component:hover, .component:focus-visible { border-color: currentColor; transform: translateY(-4px); }
+.component svg { flex: 1; min-height: 0; width: 80%; }
+/* Always two lines high, so that all symbols sit at the same height */
+.component .name {
+  flex: none; height: 2.5em; display: flex; flex-direction: column; justify-content: center;
+  font-size: .9rem; font-weight: 600; text-align: center; line-height: 1.25; overflow-wrap: anywhere;
+}
+/* Slides in from the top and takes its own room, so the symbol below shrinks instead of being covered.
+   While hidden, the negative margin cancels the flex gap. */
+.component .hint {
+  flex: none; height: 0; margin-bottom: -.5rem; overflow: hidden; white-space: nowrap;
+  display: flex; flex-direction: column; justify-content: flex-end; font-size: .75rem; line-height: 1.1rem;
+  opacity: 0; transition: height .2s ease, margin .2s ease, opacity .2s ease;
+}
+.component:hover .hint, .component:focus-visible .hint, .component.copied .hint { height: 1.1rem; margin-bottom: 0; opacity: 1; }
+
+/* ---- Frosted glass ----
+   Translucent, blurred surfaces above faint colour glows. The glows give the blur something to show. */
+html { background-color: #fff; }
+html.dark { background-color: #111; }
+body { background: transparent; }
+.tile, .card, .component, .formulas section table {
+  background-color: rgb(255 255 255 / .45);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+}
+.dark :is(.tile, .card, .component, .formulas section table) { background-color: rgb(255 255 255 / .035); }
+
+.hextra-nav-container-blur {
+  background-color: rgb(255 255 255 / .65) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+.dark .hextra-nav-container-blur { background-color: rgb(17 17 17 / .65) !important; }
+
+#formula-popup, #formula-popup .close {
+  background: color-mix(in srgb, var(--popup-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+}
+#formula-popup .close:hover { background: rgb(128 128 128 / .25); }
+#formula-popup::backdrop { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* Colour blobs and component symbols (js/background.js) */
+.blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.blobs i { position: absolute; opacity: 0; }
+/* The blur sits on the layer: on a single symbol its mask would cut it off again */
+.floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(2px); }
+.floaters i {
+  position: absolute; opacity: 0; background-color: currentColor;
+  mask-position: center; mask-repeat: no-repeat; mask-size: contain;
+}
+/* With reduced motion the background is a still image of the colour blobs */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    transition: opacity .8s;
+    background:
+      radial-gradient(45rem 35rem at 12% 18%, rgb(59 130 246 / .13), transparent 70%),
+      radial-gradient(40rem 35rem at 88% 40%, rgb(139 92 246 / .12), transparent 70%),
+      radial-gradient(45rem 35rem at 40% 95%, rgb(16 185 129 / .09), transparent 70%);
+  }
+}
+
+/* Rounded formula tables. Collapsed borders cannot be rounded: the table draws the outline,
+   the cells only draw the lines between each other. */
+.formulas section table { border-collapse: separate; border-spacing: 0; border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; overflow: hidden; }
+.formulas section table :is(th, td) { border-width: 0 1px 1px 0; }
+.formulas section table tr > :last-child { border-right-width: 0; }
+.formulas section table tbody:last-child tr:last-child > * { border-bottom-width: 0; }
+
+.background-off body::before { opacity: 0; }
+.background-toggle { cursor: pointer; border-radius: .375rem; padding: .25rem; }
+.background-toggle:hover { background: rgb(128 128 128 / .15); }
+.background-toggle .slash { display: none; }
+.background-toggle[aria-pressed="false"] { opacity: .55; }
+.background-toggle[aria-pressed="false"] .slash { display: inline; }
+
+/* Light mode: a solid popup. Glass over the darkened page looks grey there, and the close button,
+   which needs a surface to cover scrolled content, would stand out as a white box. */
+html:not(.dark) #formula-popup, html:not(.dark) #formula-popup .close {
+  background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html:not(.dark) #formula-popup .close:hover { background: #e5e5e5; }
+html:not(.dark) #formula-popup::backdrop { background: rgb(0 0 0 / .35); }
+
+/* Rounded tables in Markdown content, same construction as the formula tables */
+.content table:not(.not-prose *) {
+  display: table; width: 100%; border-collapse: separate; border-spacing: 0;
+  border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; overflow: hidden;
+}
+.content table:not(.not-prose *) :is(th, td) { border: solid rgb(128 128 128 / .3); border-width: 0 1px 1px 0; }
+.content table:not(.not-prose *) tr > :last-child { border-right-width: 0; }
+.content table:not(.not-prose *) > :last-child > tr:last-child > * { border-bottom-width: 0; }
+@media (max-width: 40rem) { .content table:not(.not-prose *) { display: block; overflow-x: auto; } }
+
+/* Units: plain rows with dividing lines, like the list of rearrangements */
+#formula-popup .units td { padding: .7rem .5rem .7rem 0; border-color: rgb(128 128 128 / .25); }
+#formula-popup .units td:last-child { padding-right: 0; }
+
+/* Water picture: flowing water in a pipe */
+.circuit .water { fill: rgb(56 189 248 / .28); }
+.circuit .pump { fill: #fff; }
+.dark .circuit .pump { fill: #111; }
+.circuit .flow { stroke: #38bdf8; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; animation: water-flow 1s linear infinite; }
+@keyframes water-flow { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .circuit .flow { animation: none; } }
+
+/* The popup and the darkened page behind it fade in and out. display and overlay switch at the end
+   of the fade, so the closing popup stays visible until then. */
+#formula-popup, #formula-popup::backdrop {
+  opacity: 0; transition: opacity .2s ease, display .2s allow-discrete, overlay .2s allow-discrete;
+}
+#formula-popup[open], #formula-popup[open]::backdrop { opacity: 1; }
+@starting-style {
+  #formula-popup[open], #formula-popup[open]::backdrop { opacity: 0; }
+}
+
+/* The sum written out, below the large formula */
+#formula-popup .expanded { font-size: 1rem; opacity: .7; margin: -1.25rem 0 1.25rem; overflow-x: auto; overflow-y: hidden; }
+#formula-popup .expanded .katex-display { margin: 0; }
+
+/* Text cannot be selected, except on theory pages (layouts/_partials/custom/head-end.html) and in inputs */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+/* The browser makes the content of modal dialogs selectable on its own */
+#formula-popup { -webkit-user-select: none; user-select: none; }

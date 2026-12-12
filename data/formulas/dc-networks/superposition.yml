@@ -1,0 +1,18 @@
+title: Überlagerungsprinzip
+order: 5
+
+variables:
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  I_first: { tex: 'I''', name: 'Anteil der ersten Quelle', unit: ampere }
+  I_second: { tex: 'I''''', name: 'Anteil der zweiten Quelle', unit: ampere }
+
+formulas:
+  - id: superposition
+    name: Überlagerung zweier Quellen
+    formula: '«I» = «I_first» + «I_second»'
+    description: 'Bei mehreren Quellen wird jede einzeln betrachtet und die Teilergebnisse werden vorzeichenrichtig addiert. Die anderen Spannungsquellen werden zum Kurzschluss, die anderen Stromquellen zum Leerlauf.'
+    rearrangements:
+      - tex: '«I_first» = «I» - «I_second»'
+        text: 'Anteil einer Quelle'
+    related: electronics-theory/superposition-principle
+    keywords: Superposition

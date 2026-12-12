@@ -1,0 +1,19 @@
+title: Reale Stromquelle
+order: 2
+
+variables:
+  U_oc: { tex: 'U_{LL}', name: 'Leerlaufspannung', unit: volt }
+  I_src: { tex: 'I_q', name: 'Quellenstrom', unit: ampere }
+  R_int: { tex: 'R_i', name: 'Innenwiderstand', unit: ohm }
+
+formulas:
+  - id: open-circuit-voltage
+    name: Leerlaufspannung
+    formula: '«U_oc» = «I_src» \cdot «R_int»'
+    description: 'Spannung einer realen Stromquelle ohne Last: Der ganze Quellenstrom fließt durch den Innenwiderstand.'
+    rearrangements:
+      - tex: '«I_src» = \frac{«U_oc»}{«R_int»}'
+        text: 'Quellenstrom'
+      - tex: '«R_int» = \frac{«U_oc»}{«I_src»}'
+        text: 'Innenwiderstand'
+    related: electronics-theory/current-sources

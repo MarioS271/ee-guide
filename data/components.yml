@@ -1,0 +1,72 @@
+# Component reference: one grid per category; symbol is a file name in assets/symbols/
+
+- category: Passiv
+  components:
+    - { symbol: resistor, name: 'Widerstand' }
+    - { symbol: potentiometer, name: 'Potentiometer' }
+    - { symbol: capacitor, name: 'Kondensator' }
+    - { symbol: polarized-capacitor, name: "Elektrolyt\u00ADkondensator" }
+    - { symbol: inductor, name: 'Spule' }
+    - { symbol: transformer, name: 'Transformator' }
+    - { symbol: fuse, name: 'Sicherung' }
+    - { symbol: lamp, name: 'Lampe' }
+
+- category: Quellen
+  components:
+    - { symbol: voltage-source, name: 'Spannungsquelle' }
+    - { symbol: current-source, name: 'Stromquelle' }
+    - { symbol: battery, name: 'Batterie' }
+
+- category: Dioden
+  components:
+    - { symbol: diode, name: 'Diode' }
+    - { symbol: led, name: 'Leuchtdiode (LED)' }
+    - { symbol: photodiode, name: 'Fotodiode' }
+    - { symbol: zener-diode, name: 'Z-Diode' }
+    - { symbol: schottky-diode, name: 'Schottky-Diode' }
+
+- category: Schaltelemente
+  components:
+    - { symbol: npn, name: 'NPN-Transistor' }
+    - { symbol: pnp, name: 'PNP-Transistor' }
+    - { symbol: n-mosfet, name: 'N-Kanal-MOSFET' }
+    - { symbol: p-mosfet, name: 'P-Kanal-MOSFET' }
+
+- category: ICs
+  components:
+    - { symbol: opamp, name: "Operations\u00ADverstärker" }
+
+- category: Logikgatter
+  components:
+    - { symbol: buffer-gate, name: 'Buffer' }
+    - { symbol: not-gate, name: 'NOT (Inverter)' }
+    - { symbol: and-gate, name: 'AND (UND)' }
+    - { symbol: nand-gate, name: 'NAND' }
+    - { symbol: or-gate, name: 'OR (ODER)' }
+    - { symbol: nor-gate, name: 'NOR' }
+    - { symbol: xor-gate, name: 'XOR' }
+    - { symbol: xnor-gate, name: 'XNOR' }
+
+- category: Flipflops
+  components:
+    - { symbol: rs-flipflop, name: 'RS-Flipflop (Latch)' }
+    - { symbol: d-latch, name: "D-Flipflop, zustandsge\u00ADsteuert" }
+    - { symbol: d-flipflop, name: "D-Flipflop, flankenge\u00ADsteuert" }
+    - { symbol: jk-latch, name: "JK-Flipflop, zustandsge\u00ADsteuert" }
+    - { symbol: jk-flipflop, name: "JK-Flipflop, flankenge\u00ADsteuert" }
+    - { symbol: e-flipflop, name: 'E-Flipflop' }
+
+- category: Messen
+  components:
+    - { symbol: voltmeter, name: 'Voltmeter' }
+    - { symbol: ammeter, name: 'Amperemeter' }
+
+- category: Mechanisch
+  components:
+    - { symbol: switch, name: 'Schalter' }
+    - { symbol: push-button, name: 'Taster (Schließer)' }
+    - { symbol: motor, name: 'Motor' }
+
+- category: Schematik-Symbole
+  components:
+    - { symbol: ground, name: 'Masse' }

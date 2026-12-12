@@ -1,0 +1,39 @@
+title: Kirchhoffsche Regeln
+order: 1
+
+variables:
+  I_in: { tex: 'I_{zu}', name: 'zufließende Ströme', unit: ampere }
+  I_out: { tex: 'I_{ab}', name: 'abfließende Ströme', unit: ampere }
+  I1: { tex: 'I_1', name: 'Teilstrom 1', unit: ampere }
+  I2: { tex: 'I_2', name: 'Teilstrom 2', unit: ampere }
+  I3: { tex: 'I_3', name: 'Teilstrom 3', unit: ampere }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  U1: { tex: 'U_1', name: 'Teilspannung an R₁', unit: volt }
+  U2: { tex: 'U_2', name: 'Teilspannung an R₂', unit: volt }
+  U3: { tex: 'U_3', name: 'Teilspannung an R₃', unit: volt }
+
+formulas:
+  - id: node-rule
+    name: Knotenregel
+    formula: '\sum «I_in» = \sum «I_out»'
+    expanded: 'I_{zu,1} + I_{zu,2} + \dots + I_{zu,n} = I_{ab,1} + I_{ab,2} + \dots + I_{ab,m}'
+    description: 'In einem Knoten geht kein Strom verloren: Was hineinfließt, fließt auch wieder hinaus.'
+    rearrangements:
+      - tex: '«I1» = «I2» + «I3»'
+        text: 'Beispiel: ein Strom teilt sich in zwei'
+      - tex: '«I2» = «I1» - «I3»'
+        text: 'nach einem Teilstrom aufgelöst'
+    related: electronics-theory/kirchhoff
+    keywords: Kirchhoff
+  - id: loop-rule
+    name: Maschenregel
+    formula: '\sum «U» = 0'
+    expanded: 'U_1 + U_2 + \dots + U_n = 0'
+    description: 'Entlang eines geschlossenen Umlaufs addieren sich alle Spannungen zu null.'
+    rearrangements:
+      - tex: '«U1» = «U2» + «U3»'
+        text: 'Beispiel: Quelle mit zwei Verbrauchern in Serie, Vorzeichen passend gewählt'
+      - tex: '«U2» = «U1» - «U3»'
+        text: 'nach einer Teilspannung aufgelöst'
+    related: electronics-theory/kirchhoff
+    keywords: Kirchhoff

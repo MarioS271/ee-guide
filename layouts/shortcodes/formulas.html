@@ -1,0 +1,110 @@
+{{- /*
+  Searchable formula collection.
+
+  data/units.yml                           every unit: key: { symbol, name }
+  data/formulas/<topic>/_topic.yml         one table per topic: title, order
+  data/formulas/<topic>/<subtopic>.yml     one grey group inside that table:
+    title, order
+    variables:   key: { tex, name, unit }  only valid in this file, unit is a key of data/units.yml
+    formulas:    list of
+      id              unique across all files, anchor of the table row
+      name
+      formula         one LaTeX formula, variables written as «key»
+      description     shown in the popup
+      expanded        optional, plain LaTeX: a sum written out term by term, shown small below the formula
+      rearrangements  list of { tex, text }, shown in the popup
+      related         one page as section/file-name-without-number, linked if the page exists
+      keywords        optional, additional search terms
+      variables       optional, overrides variables of the file for this formula
+*/ -}}
+{{- /* Loads the KaTeX stylesheet on this page, the popup needs it */ -}}
+{{- .Page.Store.Set "hasMath" true -}}
+
+{{- $units := hugo.Data.units -}}
+{{- $topics := slice -}}
+{{- range $dir, $files := hugo.Data.formulas -}}
+  {{- $meta := index $files "_topic" -}}
+  {{- if not $meta }}{{ errorf "data/formulas/%s: _topic.yml is missing" $dir }}{{ end -}}
+  {{- $groups := slice -}}
+  {{- range $name, $group := $files }}{{ if ne $name "_topic" }}{{ $groups = $groups | append $group }}{{ end }}{{ end -}}
+  {{- $topics = $topics | append (dict "title" $meta.title "order" $meta.order "groups" (sort $groups "order")) -}}
+{{- end -}}
+{{- $popupData := dict -}}
+<div class="formulas not-prose">
+  <input type="search" id="formula-search" placeholder="Formel suchen, z. B. Kirchhoff, Leistung, R_i" aria-label="Formel suchen" autocomplete="off">
+  <p id="formula-empty" hidden>Keine passende Formel gefunden.</p>
+  <dialog id="formula-popup" aria-labelledby="popup-title" tabindex="-1" autofocus>
+    <div class="body">
+      <button type="button" class="close" aria-label="Schließen">&times;</button>
+      <h2 id="popup-title"></h2>
+      <div class="large formula-view"></div>
+      <div class="expanded"></div>
+      <p class="description"></p>
+      <h3>Einheiten</h3>
+      <table class="units"><tbody></tbody></table>
+      <h3>Umformungen</h3>
+      <ul class="rearrangements"></ul>
+    </div>
+  </dialog>
+  {{- range sort $topics "order" }}
+  {{- $topic := .title }}
+  <section>
+    <h2 id="{{ anchorize $topic }}">{{ $topic }}</h2>
+    <table>
+      <colgroup><col class="c-name"><col class="c-formula"><col class="c-related"></colgroup>
+      <thead><tr><th>Name</th><th>Formel</th><th>Related</th></tr></thead>
+      {{- range .groups }}
+      {{- $group := .title }}
+      {{- $fileVariables := .variables }}
+      <tbody>
+        <tr class="group"><th colspan="3">{{ $group }}</th></tr>
+        {{- range .formulas }}
+        {{- $id := .id -}}
+        {{- $own := .variables | default dict -}}
+        {{- $parts := slice .formula -}}
+        {{- range .rearrangements }}{{ $parts = $parts | append .tex .text }}{{ end -}}
+        {{- $search := delimit $parts " " -}}
+        {{- $tex := .formula -}}
+        {{- $variables := slice -}}
+        {{- range findRE `«\w+»` $search | uniq -}}
+          {{- $key := strings.Trim . "«»" -}}
+          {{- /* index instead of merge: keys stay case-sensitive (u and U differ) */ -}}
+          {{- $v := index $own $key | default (index $fileVariables $key) -}}
+          {{- if not $v }}{{ errorf "data/formulas: %s uses the undefined variable %q" $id $key }}{{ end -}}
+          {{- $unit := index $units $v.unit -}}
+          {{- if not $unit }}{{ errorf "data/formulas: %s uses the unit %q, which is not in data/units.yml" $id $v.unit }}{{ end -}}
+          {{- $variables = $variables | append (dict "key" $key "tex" $v.tex "name" $v.name "symbol" $unit.symbol "unitName" $unit.name) -}}
+          {{- $search = replace $search . $v.tex -}}
+          {{- $tex = replace $tex . $v.tex -}}
+          {{- $search = printf "%s %s %s %s" $search $v.name $unit.symbol $unit.name -}}
+        {{- end -}}
+        {{- if isset $popupData $id }}{{ errorf "data/formulas: the id %q is used twice" $id }}{{ end -}}
+        {{- $popupData = merge $popupData (dict $id (dict "name" .name "formula" .formula "expanded" .expanded "description" .description "rearrangements" .rearrangements "variables" $variables)) }}
+        <tr id="{{ $id }}" data-search="{{ delimit (slice .name $topic $group (.keywords | default "") $search) " " }}">
+          <td><button type="button" class="open" aria-haspopup="dialog">{{ .name }}</button></td>
+          {{- /* Display style, otherwise the limits of a sum stand beside the sign */ -}}
+          {{- if in $tex `\sum_` }}{{ $tex = printf `\displaystyle %s` $tex }}{{ end }}
+          {{- /* KaTeX layout instead of the browser's MathML: the sum sign gets its full size */}}
+          <td>{{ transform.ToMath $tex (dict "output" "htmlAndMathml") }}</td>
+          <td>
+            {{- with .related -}}
+              {{- $target := partial "theory-page.html" . }}{{ with $target }}<a{{ with .Params.level }} class="leveled level-{{ . }}"{{ end }} href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+            {{- end -}}
+          </td>
+        </tr>
+        {{- end }}
+      </tbody>
+      {{- end }}
+    </table>
+  </section>
+  {{- end }}
+</div>
+{{- with resources.GetRemote "https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js" }}{{ with . | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}{{ end }}
+<script type="application/json" id="formula-data">{{ $popupData | jsonify | safeJS }}</script>
+{{- range slice "js/search.js" "js/popup.js" }}
+{{- with resources.Get . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}

@@ -1,0 +1,18 @@
+{{- /* Theory pages: the sidebar sits at the window edge, content is at most 750px wide, level badge sits right below the title */ -}}
+{{- if and .IsPage (in (slice "electronics-theory" "digital-technology" "network-technology") .Section) }}
+<style>
+  @media (min-width: 768px) {
+    :root { --hextra-max-page-width: 100%; --hextra-max-content-width: 750px; }
+  }
+  /* Hextra puts a large spacer between the title and the content */
+  #content > h1 + div { display: none; }
+  /* Only the text of a theory page can be selected, see custom.css */
+  #content { -webkit-user-select: text; user-select: text; }
+</style>
+{{- end }}
+
+{{- /* Animated background: component symbols from assets/symbols/ drift across every page */ -}}
+{{- $urls := slice }}{{ range resources.Match "symbols/*.svg" }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+{{- with resources.Get "js/background.js" | minify }}
+<script src="{{ .RelPermalink }}" data-symbols="{{ delimit $urls " " }}" defer></script>
+{{- end }}

@@ -1,0 +1,34 @@
+title: Serie und Parallel
+order: 2
+
+variables:
+  R_total: { tex: 'R_{ges}', name: 'Ersatzwiderstand', unit: ohm }
+  R1: { tex: 'R_1', name: 'Widerstand 1', unit: ohm }
+  R2: { tex: 'R_2', name: 'Widerstand 2', unit: ohm }
+  R_k: { tex: 'R_k', name: 'jeder einzelne Widerstand', unit: ohm }
+
+formulas:
+  - id: series-resistance
+    name: Widerstände in Serie
+    formula: '«R_total» = \sum_{k=1}^{n} «R_k»'
+    expanded: 'R_{ges} = R_1 + R_2 + \dots + R_n'
+    description: 'In Serie fließt durch alle Widerstände derselbe Strom, die Widerstände addieren sich.'
+    rearrangements:
+      - tex: '«R1» = «R_total» - «R2»'
+        text: 'zweiter Widerstand bei zwei in Serie'
+    related: electronics-theory/series-and-parallel
+    keywords: Reihenschaltung
+  - id: parallel-resistance
+    name: Widerstände parallel
+    formula: '\frac{1}{«R_total»} = \sum_{k=1}^{n} \frac{1}{«R_k»}'
+    expanded: '\frac{1}{R_{ges}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}'
+    description: 'Parallel liegt an allen Widerständen dieselbe Spannung, die Leitwerte addieren sich. Der Ersatzwiderstand ist kleiner als der kleinste Einzelwiderstand.'
+    rearrangements:
+      - tex: '«R_total» = \frac{«R1» \cdot «R2»}{«R1» + «R2»}'
+        text: 'genau zwei Widerstände'
+      - tex: '«R_total» = \frac{«R1»}{2}'
+        text: 'zwei gleich große Widerstände'
+      - tex: '«R1» = \frac{«R_total» \cdot «R2»}{«R2» - «R_total»}'
+        text: 'fehlender Widerstand bei zwei parallelen'
+    related: electronics-theory/series-and-parallel
+    keywords: Parallelschaltung

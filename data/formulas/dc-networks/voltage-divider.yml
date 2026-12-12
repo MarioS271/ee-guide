@@ -1,0 +1,37 @@
+title: Spannungsteiler
+order: 3
+
+variables:
+  U2: { tex: 'U_2', name: 'Teilspannung an R₂', unit: volt }
+  U_src: { tex: 'U_q', name: 'Quellenspannung', unit: volt }
+  R2: { tex: 'R_2', name: 'Widerstand 2', unit: ohm }
+  R1: { tex: 'R_1', name: 'Widerstand 1', unit: ohm }
+  U1: { tex: 'U_1', name: 'Teilspannung an R₁', unit: volt }
+  U_out: { tex: 'U_a', name: 'Ausgangsspannung (Klemmenspannung)', unit: volt }
+  R_load: { tex: 'R_a', name: 'Lastwiderstand', unit: ohm }
+
+formulas:
+  - id: voltage-divider
+    name: Spannungsteiler (unbelastet)
+    formula: '«U2» = «U_src» \cdot \frac{«R2»}{«R1» + «R2»}'
+    description: 'Zwei Widerstände in Serie teilen die Spannung im Verhältnis ihrer Werte. Gilt nur ohne Last am Abgriff.'
+    rearrangements:
+      - tex: '«U1» = «U_src» \cdot \frac{«R1»}{«R1» + «R2»}'
+        text: 'Spannung am anderen Widerstand'
+      - tex: '\frac{«U1»}{«U2»} = \frac{«R1»}{«R2»}'
+        text: 'Verhältnis der Teilspannungen'
+      - tex: '«U_src» = «U2» \cdot \frac{«R1» + «R2»}{«R2»}'
+        text: 'Gesamtspannung'
+      - tex: '«R1» = «R2» \cdot \left(\frac{«U_src»}{«U2»} - 1\right)'
+        text: 'passender oberer Widerstand'
+      - tex: '«R2» = «R1» \cdot \frac{«U2»}{«U_src» - «U2»}'
+        text: 'passender unterer Widerstand'
+    related: electronics-theory/voltage-divider
+  - id: loaded-voltage-divider
+    name: Belasteter Spannungsteiler
+    formula: '«U_out» = «U_src» \cdot \frac{«R2» \parallel «R_load»}{«R1» + «R2» \parallel «R_load»}'
+    description: 'Der Lastwiderstand liegt parallel zu R₂ und senkt die Ausgangsspannung.'
+    rearrangements:
+      - tex: '«R2» \parallel «R_load» = \frac{«R2» \cdot «R_load»}{«R2» + «R_load»}'
+        text: 'Ersatzwiderstand der Parallelschaltung'
+    related: electronics-theory/voltage-divider

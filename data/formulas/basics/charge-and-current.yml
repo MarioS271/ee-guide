@@ -1,0 +1,53 @@
+title: Ladung und Strom
+order: 1
+
+variables:
+  Q: { tex: 'Q', name: 'Ladung', unit: coulomb }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  t: { tex: 't', name: 'Zeit', unit: second }
+  n_e: { tex: 'n_e', name: 'Anzahl der Elementarladungen', unit: none }
+  e: { tex: 'e', name: 'Elementarladung (1,602 · 10⁻¹⁹)', unit: coulomb }
+  J: { tex: 'J', name: 'Stromdichte', unit: ampere_per_square_millimeter }
+  A: { tex: 'A', name: 'Leiterquerschnitt', unit: square_millimeter }
+  d: { tex: 'd', name: 'Durchmesser', unit: millimeter }
+  pi: { tex: '\pi', name: 'Kreiszahl (3,1416)', unit: none }
+
+formulas:
+  - id: charge
+    name: Elektrische Ladung
+    formula: '«Q» = «I» \cdot «t»'
+    description: 'Fließt ein konstanter Strom eine bestimmte Zeit lang, transportiert er diese Ladung. 1 C ist 1 A über 1 s.'
+    rearrangements:
+      - tex: '«I» = \frac{«Q»}{«t»}'
+        text: 'Strom: Ladung pro Zeit'
+      - tex: '«t» = \frac{«Q»}{«I»}'
+        text: 'Dauer, bis die Ladung geflossen ist'
+    related: electronics-theory/current-and-voltage
+    keywords: Coulomb Stromstärke
+  - id: elementary-charge
+    name: Ladung aus Elementarladungen
+    formula: '«Q» = «n_e» \cdot «e»'
+    description: 'Jede Ladung ist ein Vielfaches der Elementarladung, der kleinsten vorkommenden Ladung.'
+    rearrangements:
+      - tex: '«n_e» = \frac{«Q»}{«e»}'
+        text: 'Anzahl der Elementarladungen in einer Ladung'
+    related: electronics-theory/current-and-voltage
+  - id: current-density
+    name: Stromdichte
+    formula: '«J» = \frac{«I»}{«A»}'
+    description: 'Maß für die thermische Beanspruchung eines Leiters: Je dünner der Leiter bei gleichem Strom, desto mehr Hitze.'
+    rearrangements:
+      - tex: '«I» = «J» \cdot «A»'
+        text: 'Strom bei gegebener Stromdichte'
+      - tex: '«A» = \frac{«I»}{«J»}'
+        text: 'nötiger Querschnitt'
+    related: electronics-theory/current-and-voltage
+  - id: cross-section
+    name: Querschnitt eines runden Leiters
+    formula: '«A» = \frac{«d»^2 \cdot «pi»}{4}'
+    description: 'Querschnittsfläche eines runden Drahts aus seinem Durchmesser.'
+    rearrangements:
+      - tex: '«d» = \sqrt{\frac{4 \cdot «A»}{«pi»}}'
+        text: 'Durchmesser aus dem Querschnitt'
+    related: electronics-theory/current-and-voltage
+    keywords: Draht Fläche

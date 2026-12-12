@@ -1,0 +1,127 @@
+// Popup of the formula collection: large formula, description, units and rearrangements.
+(() => {
+  const popup = document.getElementById("formula-popup");
+  const formulas = JSON.parse(document.getElementById("formula-data").textContent);
+  const placeholder = /«(\w+)»/g;
+  let currentVariables;
+
+  function create(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  // Every variable gets a data-var attribute so that its unit can be shown on hover.
+  function render(target, tex, displayMode) {
+    const marked = tex.replace(placeholder, (_, key) => `\\htmlData{var=${key}}{${currentVariables[key].tex}}`);
+    katex.render(marked, target, { displayMode, trust: true, strict: false, throwOnError: false });
+  }
+
+  // Bounding box of the visible characters. The box of the element itself does not match
+  // what you see for subscripts and fractions.
+  function glyphRect(el) {
+    const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (!node.data.replace(/[\s​]/g, "")) continue;
+      range.selectNodeContents(node);
+      const box = range.getBoundingClientRect();
+      left = Math.min(left, box.left);
+      top = Math.min(top, box.top);
+      right = Math.max(right, box.right);
+      bottom = Math.max(bottom, box.bottom);
+    }
+    return { left, top, width: right - left, height: bottom - top };
+  }
+
+  // Puts a fixed hover area over every variable. It stays in place while the formula
+  // makes room for a wide unit.
+  function buildHitAreas() {
+    for (const old of popup.querySelectorAll(".hit, .unit")) old.remove();
+    for (const view of popup.querySelectorAll(".formula-view")) {
+      const origin = view.getBoundingClientRect();
+      const measured = [...view.querySelectorAll("[data-var]")].map((el) => ({
+        el,
+        glyphs: glyphRect(el),
+        box: el.getBoundingClientRect(),
+      }));
+      for (const { el, glyphs, box } of measured) {
+        const unit = create("span", "unit", currentVariables[el.dataset.var].symbol);
+        unit.style.left = `${glyphs.left + glyphs.width / 2 - box.left}px`;
+        unit.style.top = `${glyphs.top + glyphs.height / 2 - box.top}px`;
+        // As large as the formula itself, also in subscripts and fractions.
+        unit.style.fontSize = getComputedStyle(view.querySelector(".katex")).fontSize;
+        el.append(unit);
+
+        const hit = create("span", "hit");
+        const width = Math.max(glyphs.width + 4, 18);
+        hit.style.left = `${glyphs.left - origin.left - (width - glyphs.width) / 2}px`;
+        hit.style.top = `${glyphs.top - origin.top}px`;
+        hit.style.width = `${width}px`;
+        hit.style.height = `${glyphs.height}px`;
+        hit.addEventListener("pointerenter", () => {
+          // A unit much wider than the variable pushes the neighbours aside.
+          const unitWidth = unit.offsetWidth;
+          if (unitWidth > glyphs.width * 1.7) el.style.margin = `0 ${(unitWidth - glyphs.width) / 2 + 2}px`;
+          el.classList.add("shows-unit");
+        });
+        hit.addEventListener("pointerleave", () => {
+          el.style.margin = "";
+          el.classList.remove("shows-unit");
+        });
+        view.append(hit);
+      }
+    }
+  }
+
+  function open(id) {
+    const formula = formulas[id];
+    currentVariables = Object.fromEntries(formula.variables.map((v) => [v.key, v]));
+    popup.querySelector("h2").textContent = formula.name;
+    popup.querySelector(".description").textContent = formula.description;
+    render(popup.querySelector(".large"), formula.formula, true);
+
+    const expanded = popup.querySelector(".expanded");
+    expanded.hidden = !formula.expanded;
+    if (formula.expanded) render(expanded, formula.expanded, true);
+
+    popup.querySelector(".units tbody").replaceChildren(
+      ...formula.variables.map((v) => {
+        const row = create("tr");
+        const symbol = create("td");
+        katex.render(v.tex, symbol, { throwOnError: false });
+        row.append(symbol, create("td", "", v.name), create("td", "", v.symbol), create("td", "", v.unitName));
+        return row;
+      })
+    );
+
+    popup.querySelector(".rearrangements").replaceChildren(
+      ...formula.rearrangements.map((r) => {
+        const item = create("li");
+        const view = create("span", "formula-view");
+        render(view, `\\displaystyle ${r.tex}`, false);
+        const wrapper = create("div");
+        wrapper.append(view);
+        item.append(wrapper, create("span", "note", r.text));
+        return item;
+      })
+    );
+
+    popup.showModal();
+    popup.focus(); // otherwise the close button gets a focus ring when opening
+    popup.querySelector(".body").scrollTop = 0;
+    // Measure only once the math fonts are loaded.
+    document.fonts.ready.then(buildHitAreas);
+  }
+
+  for (const row of document.querySelectorAll(".formulas tr[data-search]")) {
+    row.addEventListener("click", (event) => {
+      if (!event.target.closest("a")) open(row.id);
+    });
+  }
+  window.addEventListener("resize", () => popup.open && buildHitAreas());
+  popup.querySelector(".close").addEventListener("click", () => popup.close());
+})();

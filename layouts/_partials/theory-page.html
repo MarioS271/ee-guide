@@ -1,0 +1,12 @@
+{{- /* Finds a page by "section/name", e.g. "electronics-theory/ohms-law" for
+       content/electronics-theory/level-1/04_ohms-law.md. Level folder and number prefix are not part of
+       the name, so links keep working when pages are renumbered or change their level. */ -}}
+{{- $section := index (split . "/") 0 -}}
+{{- $name := index (split . "/") 1 -}}
+{{- $found := false -}}
+{{- range where site.RegularPages "Section" $section -}}
+  {{- with .File -}}
+    {{- if eq (replaceRE `^\d+_` "" .ContentBaseName) $name -}}{{- $found = site.GetPage (printf "/%s%s" .Dir .ContentBaseName) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

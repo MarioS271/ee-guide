@@ -1,0 +1,9 @@
+{{- /* Square tile with a large icon. icon: name of a Hextra icon. */ -}}
+{{- with site.GetPage (.Get "link") -}}
+<a class="tile" href="{{ .RelPermalink }}">
+  {{- partial "utils/icon.html" (dict "name" ($.Get "icon") "attributes" `aria-hidden="true"`) -}}
+  <span>{{ $.Get "title" }}</span>
+</a>
+{{- else -}}
+{{- errorf "Tile: page %q is missing (%s)" (.Get "link") .Position -}}
+{{- end -}}
