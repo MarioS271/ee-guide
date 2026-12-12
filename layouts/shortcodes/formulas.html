@@ -34,8 +34,9 @@
   <input type="search" id="formula-search" placeholder="Formel suchen, z. B. Kirchhoff, Leistung, R_i" aria-label="Formel suchen" autocomplete="off">
   <p id="formula-empty" hidden>Keine passende Formel gefunden.</p>
   <dialog id="formula-popup" aria-labelledby="popup-title" tabindex="-1" autofocus>
+    <button type="button" class="close" aria-label="Schließen">&times;</button>
     <div class="body">
-      <button type="button" class="close" aria-label="Schließen">&times;</button>
+    <div class="inner">
       <h2 id="popup-title"></h2>
       <div class="large formula-view"></div>
       <div class="expanded"></div>
@@ -45,6 +46,7 @@
       <h3>Umformungen</h3>
       <ul class="rearrangements"></ul>
       <p class="related"><strong>Related:</strong> <a></a></p>
+    </div>
     </div>
   </dialog>
   {{- range sort $topics "order" }}

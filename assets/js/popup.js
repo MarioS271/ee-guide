@@ -63,6 +63,52 @@
   // Short vibration; browsers without the Vibration API (Safari) stay silent.
   const tick = () => navigator.vibrate?.(15);
 
+  // On narrow screens the popup scrolls sideways. The formulas start centred in the visible width, not
+  // in the wider content (see custom.css).
+  function setVisibleWidth() {
+    const body = popup.querySelector(".body");
+    const style = getComputedStyle(body);
+    const visible = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    body.style.setProperty("--visible-width", `${visible}px`);
+  }
+
+  // Where content continues beyond a side of the scrolling area, it blurs and fades out towards that
+  // side. The overlays are stronger the more content is hidden there, up to fadeDistance.
+  const body = popup.querySelector(".body");
+  const fadeDistance = 32;
+  const edges = ["top", "right", "bottom", "left"].map((side) => {
+    const edge = create("div", `edge edge-${side}`);
+    edge.setAttribute("aria-hidden", "true");
+    popup.append(edge);
+    return { side, edge };
+  });
+
+  function updateEdges() {
+    const hidden = {
+      top: body.scrollTop,
+      right: body.scrollWidth - body.clientWidth - body.scrollLeft,
+      bottom: body.scrollHeight - body.clientHeight - body.scrollTop,
+      left: body.scrollLeft,
+    };
+    for (const { side, edge } of edges) {
+      edge.style.opacity = Math.min(1, Math.max(0, hidden[side] - 1) / fadeDistance);
+      // Cover the visible area without the scrollbars.
+      if (side !== "bottom") edge.style.top = `${body.offsetTop}px`;
+      else edge.style.top = `${body.offsetTop + body.clientHeight - edge.offsetHeight}px`;
+      if (side !== "right") edge.style.left = `${body.offsetLeft}px`;
+      else edge.style.left = `${body.offsetLeft + body.clientWidth - edge.offsetWidth}px`;
+      if (side === "top" || side === "bottom") edge.style.width = `${body.clientWidth}px`;
+      else edge.style.height = `${body.clientHeight}px`;
+    }
+  }
+  body.addEventListener("scroll", updateEdges, { passive: true });
+
+  function layout() {
+    setVisibleWidth();
+    buildHitAreas();
+    updateEdges();
+  }
+
   // Puts a fixed hover area over every variable. It stays in place while the formula
   // makes room for a wide unit.
   function buildHitAreas() {
@@ -162,9 +208,10 @@
 
     popup.showModal();
     popup.focus(); // otherwise the close button gets a focus ring when opening
-    popup.querySelector(".body").scrollTop = 0;
+    body.scrollTo(0, 0);
+    updateEdges();
     // Measure only once the math fonts are loaded.
-    document.fonts.ready.then(buildHitAreas);
+    document.fonts.ready.then(layout);
   }
 
   for (const row of document.querySelectorAll(".formulas tr[data-search]")) {
@@ -172,7 +219,7 @@
       if (!event.target.closest("a")) open(row.id);
     });
   }
-  window.addEventListener("resize", () => popup.open && buildHitAreas());
+  window.addEventListener("resize", () => popup.open && layout());
   popup.querySelector(".close").addEventListener("click", () => popup.close());
   popup.addEventListener("close", clearTimers);
 })();

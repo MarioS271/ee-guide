@@ -62,7 +62,7 @@ html:has(#formula-popup[open]) { overflow: hidden; }
 /* The room for the scrollbar stays reserved, so nothing moves while the popup locks scrolling */
 html { scrollbar-gutter: stable; }
 #formula-popup .close {
-  position: sticky; top: -1.25rem; z-index: 2; float: right; margin: -1.25rem -2.5rem 0 .25rem;
+  position: absolute; top: .75rem; right: .75rem; z-index: 2;
   width: 2.25rem; height: 2.25rem; background: transparent;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.6rem; line-height: 1; border-radius: .5rem; cursor: pointer; transition: background .15s;
@@ -79,7 +79,6 @@ html { scrollbar-gutter: stable; }
 #formula-popup .rearrangements span.note { font-size: .9rem; opacity: .75; }
 #formula-popup .units { width: 100%; border-collapse: collapse; }
 #formula-popup .units td { border-top: 1px solid rgb(128 128 128 / .25); padding: .4rem .5rem; }
-@media (max-width: 30rem) { #formula-popup .rearrangements li { grid-template-columns: 1fr; gap: .3rem; } }
 
 /* Variable inside a formula: hovering fades in its unit instead of the symbol */
 #formula-popup .formula-view { position: relative; }
@@ -98,13 +97,16 @@ html { scrollbar-gutter: stable; }
 #formula-popup .units td { border-width: 1px 0 0; font-size: 1rem; font-weight: 400; }
 
 /* The body scrolls, the dialog clips the scrollbar at its rounded corners */
-#formula-popup .body { max-height: 88vh; overflow: hidden auto; overscroll-behavior: contain; padding: 2rem 3.25rem; }
+#formula-popup .body { max-height: 88vh; overflow: auto; overscroll-behavior: contain; padding: 2rem 3.25rem; }
 /* The close button sits in the right padding, so scrolled content never runs below it */
-#formula-popup .body::-webkit-scrollbar { width: 9px; }
+#formula-popup .body::-webkit-scrollbar { width: 9px; height: 9px; }
+#formula-popup .body::-webkit-scrollbar-corner { background: transparent; }
 #formula-popup .body::-webkit-scrollbar-track { background: transparent; }
 #formula-popup .body::-webkit-scrollbar-thumb {
   background: rgb(128 128 128 / .55) content-box; border: solid transparent; border-width: 0 3px 0 2px; border-radius: 9px;
 }
+/* The thumb is inset by transparent borders, for the bottom bar above and below it */
+#formula-popup .body::-webkit-scrollbar-thumb:horizontal { border-width: 2px 0 3px; }
 /* Firefox only knows the standard properties */
 @supports not selector(::-webkit-scrollbar) {
   #formula-popup .body { scrollbar-width: thin; scrollbar-color: rgb(128 128 128 / .55) transparent; }
@@ -248,15 +250,12 @@ html:not(.dark) #formula-popup {
 html:not(.dark) #formula-popup .close:hover { background: #e5e5e5; }
 html:not(.dark) #formula-popup::backdrop { background: rgb(0 0 0 / .35); }
 
-/* Rounded tables in Markdown content, same construction as the formula tables */
-.content table:not(.not-prose *) {
-  display: table; width: 100%; border-collapse: separate; border-spacing: 0;
-  border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; overflow: hidden;
-}
-.content table:not(.not-prose *) :is(th, td) { border: solid rgb(128 128 128 / .3); border-width: 0 1px 1px 0; }
-.content table:not(.not-prose *) tr > :last-child { border-right-width: 0; }
-.content table:not(.not-prose *) > :last-child > tr:last-child > * { border-bottom-width: 0; }
-@media (max-width: 40rem) { .content table:not(.not-prose *) { display: block; overflow-x: auto; } }
+/* Rounded tables in Markdown content (layouts/_markup/render-table.html) */
+.content .table-wrap { margin-top: 1.5rem; overflow-x: auto; border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; }
+.content .table-wrap table { display: table; width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; }
+.content .table-wrap :is(th, td) { border: solid rgb(128 128 128 / .3); border-width: 0 1px 1px 0; }
+.content .table-wrap tr > :last-child { border-right-width: 0; }
+.content .table-wrap tbody > tr:last-child > * { border-bottom-width: 0; }
 
 /* Units: plain rows with dividing lines, like the list of rearrangements */
 #formula-popup .units td { padding: .7rem .5rem .7rem 0; border-color: rgb(128 128 128 / .25); }
@@ -281,7 +280,8 @@ html:not(.dark) #formula-popup::backdrop { background: rgb(0 0 0 / .35); }
 }
 
 /* The sum written out, below the large formula */
-#formula-popup .expanded { font-size: 1rem; opacity: .7; margin: -1.25rem 0 1.25rem; overflow-x: auto; overflow-y: hidden; }
+#formula-popup .expanded { font-size: 1rem; opacity: .7; margin: 0 0 1rem; padding-bottom: .75rem; }
+#formula-popup .large:has(+ .expanded:not([hidden])) { padding-bottom: .75rem; }
 #formula-popup .expanded .katex-display { margin: 0; }
 
 /* Text cannot be selected, except on theory pages (layouts/_partials/custom/head-end.html) and in inputs */
@@ -374,3 +374,42 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 @media (max-width: 767px), (pointer: coarse) {
   .hextra-nav-container-blur { box-shadow: none !important; }
 }
+
+/* A long equation scrolls on its own instead of widening the page */
+.content .katex-display:not(#formula-popup *) { overflow: auto hidden; padding-block: .25rem; scrollbar-width: thin; }
+
+/* Below 600px nothing is squeezed: text wraps, and for formulas or tables that are too wide the whole
+   popup scrolls sideways, with both scrollbars at the popup edges. The close button gets a strip of its own above. */
+@media (max-width: 599px) {
+  #formula-popup .body { margin-top: 3rem; max-height: calc(88vh - 3rem); padding: 0 2rem 2rem; }
+  /* As wide as the visible area, wider only for what cannot wrap: the popup scrolls just then */
+  #formula-popup .inner { min-width: min-content; }
+  /* Text wraps to the visible width, in the rearrangements each explanation below its formula */
+  #formula-popup .description,
+  #formula-popup .related,
+  #formula-popup .rearrangements { width: var(--visible-width); min-width: min-content; }
+  #formula-popup .rearrangements li { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  /* Units: the columns sit close together, the name wraps if needed, the rest of the width goes behind
+     the unit name */
+  #formula-popup table.units { display: block; width: var(--visible-width); min-width: min-content; margin: 0; }
+  #formula-popup .units tbody { display: grid; grid-template-columns: auto auto auto 1fr; }
+  #formula-popup .units tr { display: contents; }
+  #formula-popup .units td:nth-child(2) { padding-right: 2rem; }
+  #formula-popup .units td:nth-child(odd) { white-space: nowrap; }
+  #formula-popup .units td:nth-child(even) { white-space: normal; }
+  /* Centred in the visible width, a longer formula is as wide as it needs (see popup.js) */
+  #formula-popup :is(.large, .expanded) { width: max-content; min-width: var(--visible-width); }
+}
+
+/* Edges of the scrolling popup content, placed by updateEdges() in popup.js */
+#formula-popup .edge {
+  --towards: bottom; position: absolute; z-index: 1; pointer-events: none; opacity: 0;
+  background: linear-gradient(to var(--towards), transparent, var(--popup-bg) 85%);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  -webkit-mask-image: linear-gradient(to var(--towards), transparent, #000 70%); mask-image: linear-gradient(to var(--towards), transparent, #000 70%);
+}
+#formula-popup :is(.edge-top, .edge-bottom) { height: 3.5rem; }
+#formula-popup :is(.edge-left, .edge-right) { width: 3.5rem; }
+#formula-popup .edge-top { --towards: top; }
+#formula-popup .edge-left { --towards: left; }
+#formula-popup .edge-right { --towards: right; }
