@@ -1,5 +1,5 @@
 baseURL = '/'
-title = 'EE Guide'
+title = 'EE-Guide'
 defaultContentLanguage = 'de'
 locale = 'de-AT'
 enableInlineShortcodes = false

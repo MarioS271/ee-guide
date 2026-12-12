@@ -289,3 +289,10 @@ body { -webkit-user-select: none; user-select: none; }
 input, textarea { -webkit-user-select: text; user-select: text; }
 /* The browser makes the content of modal dialogs selectable on its own */
 #formula-popup { -webkit-user-select: none; user-select: none; }
+
+/* Home page: the long name replaces the page title; the initials and "Guide" stand out */
+#content:has(.home-title) > h1 { display: none; }
+.home-title { font-size: 2.25rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; margin-top: .5rem; color: #6b7280; }
+.home-title b { font-weight: inherit; color: #0f172a; }
+.dark .home-title { color: #8b93a1; }
+.dark .home-title b { color: #fff; }
