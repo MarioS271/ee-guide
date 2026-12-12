@@ -58,9 +58,7 @@
 }
 .dark #formula-popup { --popup-bg: #18181b; color: #f4f4f5; }
 #formula-popup::backdrop { background: rgb(0 0 0 / .55); }
-html:has(#formula-popup[open]) { overflow: hidden; }
-/* The room for the scrollbar stays reserved, so nothing moves while the popup locks scrolling */
-html { scrollbar-gutter: stable; }
+html:has(#formula-popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /* stable: nothing moves when the scrollbar goes */
 #formula-popup .close {
   position: absolute; top: .75rem; right: .75rem; z-index: 2;
   width: 2.25rem; height: 2.25rem; background: transparent;
@@ -132,11 +130,17 @@ html { scrollbar-gutter: stable; }
 .dark .level-2 { --level: #60a5fa; }
 .dark .level-3 { --level: #c084fc; }
 /* The frame is drawn as a shadow: it can grow from 2px to 3px without shifting the content */
-.card.leveled {
-  border: 0; box-shadow: 0 0 0 2px color-mix(in srgb, var(--level) 35%, transparent);
-  transition: box-shadow .2s ease, transform .2s ease;
+/* Cards of a level: grey hairline with a coloured left edge. On hover the level colour sweeps from the
+   left around the whole card. */
+.card.leveled, .card.leveled:hover {
+  position: relative; border: 1px solid rgb(128 128 128 / .35);
+  border-left: 2px solid color-mix(in srgb, var(--level) 35%, transparent);
 }
-.card.leveled:hover { box-shadow: 0 0 0 3px var(--level); }
+.card.leveled::after {
+  content: ""; position: absolute; inset: -1px -1px -1px -2px; border: 2px solid var(--level); border-radius: inherit;
+  pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path .35s ease;
+}
+.card.leveled:is(:hover, :focus-visible)::after { clip-path: inset(0); }
 .level {
   display: inline-block; padding: .1rem .6rem; border-radius: .3rem;
   border: 1px solid var(--level); color: var(--level); font-size: .75rem; font-weight: 600;
@@ -211,6 +215,9 @@ body { background: transparent; }
 /* Colour blobs and component symbols (js/background.js) */
 .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .blobs i { position: absolute; opacity: 0; }
+/* Strength of the colours, see js/background.js */
+.blobs { --blob-alpha: .32; }
+.dark .blobs { --blob-alpha: .26; }
 /* The blur sits on the layer: on a single symbol its mask would cut it off again */
 .floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(2px); }
 .floaters i {
@@ -292,7 +299,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 
 /* Home page: the long name replaces the page title; the initials and "Guide" stand out */
 #content:has(.home-title) > h1 { display: none; }
-.home-title { font-size: 2.25rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; margin-top: .5rem; color: #6b7280; }
+.home-title { font-size: 2.25rem; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; margin-top: .5rem; color: #3f4756; }
 .home-title b { font-weight: inherit; color: #0f172a; }
 .dark .home-title { color: #8b93a1; }
 .dark .home-title b { color: #fff; }
@@ -367,21 +374,37 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .formulas .c-formula { width: 55%; }
   .formulas .c-related { width: 0; }
   .formulas section thead th:nth-child(3), .formulas section td:nth-child(3) { display: none; }
+  /* The formula column is the last one then: no border of its own beside the one of the table */
+  .formulas section table thead th:nth-child(2), .formulas section table td:nth-child(2) { border-right-width: 0; }
 }
 
-/* Phones: no hairline below the navbar. Hextra draws it as a shadow (white in dark mode), which
-   stands out on dense screens. */
-@media (max-width: 767px), (pointer: coarse) {
-  .hextra-nav-container-blur { box-shadow: none !important; }
-}
+/* No dividing line below the navbar (Hextra draws it as a shadow) */
+.hextra-nav-container-blur { box-shadow: none !important; }
 
 /* A long equation scrolls on its own instead of widening the page */
 .content .katex-display:not(#formula-popup *) { overflow: auto hidden; padding-block: .25rem; scrollbar-width: thin; }
 
 /* Below 600px nothing is squeezed: text wraps, and for formulas or tables that are too wide the whole
-   popup scrolls sideways, with both scrollbars at the popup edges. The close button gets a strip of its own above. */
+   popup scrolls sideways, with both scrollbars at the popup edges. */
 @media (max-width: 599px) {
-  #formula-popup .body { margin-top: 3rem; max-height: calc(88vh - 3rem); padding: 0 2rem 2rem; }
+  #formula-popup .body { padding: 1.5rem 2rem 2rem; }
+  #formula-popup h2 { padding-right: 2rem; }
+  /* The close button floats over the content; around it the content blurs and fades away. The fade is a
+     mask on the content itself, so no colour is painted over the popup. */
+  #formula-popup .body {
+    /* The second layer keeps the 9px of the scrollbar untouched */
+    --fade: radial-gradient(circle at calc(100% - 1.9rem) 1.9rem, transparent 1.25rem, #000 4rem), linear-gradient(#000, #000);
+    -webkit-mask-image: var(--fade); mask-image: var(--fade);
+    -webkit-mask-size: 100% 100%, 9px 100%; mask-size: 100% 100%, 9px 100%;
+    -webkit-mask-position: left top, right top; mask-position: left top, right top;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  #formula-popup[open]::before {
+    content: ""; position: absolute; top: -.75rem; right: -.75rem; width: 6rem; height: 6rem; z-index: 1; pointer-events: none;
+    -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    clip-path: inset(0 calc(.75rem + 9px) 0 0); /* not over the scrollbar */
+  }
   /* As wide as the visible area, wider only for what cannot wrap: the popup scrolls just then */
   #formula-popup .inner { min-width: min-content; }
   /* Text wraps to the visible width, in the rearrangements each explanation below its formula */
@@ -389,14 +412,11 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   #formula-popup .related,
   #formula-popup .rearrangements { width: var(--visible-width); min-width: min-content; }
   #formula-popup .rearrangements li { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-  /* Units: the columns sit close together, the name wraps if needed, the rest of the width goes behind
-     the unit name */
+  /* Units: the columns sit close together, the rest of the width goes behind the unit name */
   #formula-popup table.units { display: block; width: var(--visible-width); min-width: min-content; margin: 0; }
   #formula-popup .units tbody { display: grid; grid-template-columns: auto auto auto 1fr; }
   #formula-popup .units tr { display: contents; }
   #formula-popup .units td:nth-child(2) { padding-right: 2rem; }
-  #formula-popup .units td:nth-child(odd) { white-space: nowrap; }
-  #formula-popup .units td:nth-child(even) { white-space: normal; }
   /* Centred in the visible width, a longer formula is as wide as it needs (see popup.js) */
   #formula-popup :is(.large, .expanded) { width: max-content; min-width: var(--visible-width); }
 }
@@ -413,3 +433,32 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 #formula-popup .edge-top { --towards: top; }
 #formula-popup .edge-left { --towards: left; }
 #formula-popup .edge-right { --towards: right; }
+
+/* Frosted glass for tiles, tables and boxes: what is behind them is blurred strongly, under a light tint.
+   The tint is a variable, so that no selector for light mode can override dark mode. */
+html { --glass: rgb(255 255 255 / .4); }
+html.dark { --glass: rgb(255 255 255 / .06); }
+.tile, .card, .component, .formulas section table, .content .table-wrap, .content details, .hextra-callout,
+#formula-search {
+  background-color: var(--glass) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+}
+
+/* Nothing in the units table wraps, the popup scrolls sideways instead */
+#formula-popup .units td { white-space: nowrap; }
+
+/* Tables in the text: the row under the pointer is highlighted, like in the formula collection */
+.content .table-wrap tbody tr:hover { background: rgb(128 128 128 / .1); }
+
+/* The formula popup as frosted glass */
+#formula-popup {
+  background: color-mix(in srgb, var(--popup-bg) 66%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%);
+}
+html:not(.dark) #formula-popup {
+  background: rgb(255 255 255 / .8);
+  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%);
+}
+
+/* Solution blocks: no grey bar behind the title on hover */
+.content details > summary:hover { background: transparent; }

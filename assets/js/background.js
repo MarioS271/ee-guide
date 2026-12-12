@@ -21,25 +21,32 @@
     };
   }
 
-  const colours = ['59 130 246', '139 92 246', '16 185 129'];
+  const colours = [
+    '20 75 190', '185 25 40', '190 140 0', '0 135 60', // blue, red, yellow, green
+    '110 30 190', '195 85 0', '0 135 165', '185 20 125', // purple, orange, cyan, pink
+    '55 40 185', '105 145 0', '0 130 110', '185 20 80', // indigo, lime, teal, raspberry
+  ];
 
   // Item number n of a kind appears at about n * every seconds (negative n: before the start).
   const kinds = [
     {
-      name: 'blobs', every: 17, seconds: [60, 100], opacity: 1,
+      name: 'blobs', scales: true, every: 6.7, seconds: [50, 83], opacity: 1,
       look(el, random, n) {
-        const size = random(35, 65);
-        el.style.width = el.style.height = `${size}rem`;
+        // Relative to the mean of width and height, so a small screen gets small blobs.
+        const size = `(50vw + 50vh) * ${random(0.19, 0.85)}`;
+        el.style.width = el.style.height = `calc(${size})`;
         // left/top place the centre of the blob
-        el.style.left = `calc(${random(0, 100)}vw - ${size / 2}rem)`;
-        el.style.top = `calc(${random(0, 100)}vh - ${size / 2}rem)`;
-        el.style.background = `radial-gradient(closest-side, rgb(${colours[((n % 3) + 3) % 3]} / .16), transparent)`;
+        el.style.left = `calc(${random(0, 100)}vw - ${size} / 2)`;
+        el.style.top = `calc(${random(0, 100)}vh - ${size} / 2)`;
+        const colour = colours[((n % colours.length) + colours.length) % colours.length];
+        // The middle stop keeps the colour rich instead of fading from the centre on.
+        el.style.background = `radial-gradient(closest-side, rgb(${colour} / var(--blob-alpha)), rgb(${colour} / calc(var(--blob-alpha) * .65)) 45%, transparent)`;
         const x = random(-20, 20), y = random(-20, 20), grow = random(-0.2, 0.3);
         return (t) => `translate(${x * t}vw, ${y * t}vh) scale(${1 + grow * t})`;
       },
     },
     {
-      name: 'floaters', every: 5, seconds: [22, 40], opacity: 0.16,
+      name: 'floaters', every: 4.2, seconds: [18, 33], opacity: 0.16,
       look(el, random) {
         el.style.width = el.style.height = `${random(3, 7)}rem`;
         el.style.left = `${random(0, 92)}vw`;
@@ -50,6 +57,11 @@
       },
     },
   ];
+
+  // Items of fixed size follow the size of the viewport: "every" holds for 1920×1080, a smaller screen
+  // gets fewer of them, a larger one up to twice as many.
+  const DENSEST = 2;
+  const density = () => Math.min(DENSEST, Math.max(0.3, (innerWidth * innerHeight) / (1920 * 1080)));
 
   // Builds both layers from the stored seed, or from a new one. Returns a function that fades them out.
   function show({ fresh = false } = {}) {
@@ -66,14 +78,21 @@
       const shown = new Set();
       // Adds every item that is in flight right now and not on screen yet.
       function update() {
+        // Items are drawn for the densest case, the viewport decides how many of them appear.
+        const every = kind.every / DENSEST;
+        // Items that scale with the viewport look equally dense with the same number on every screen.
+        const share = (kind.scales ? 1 : density()) / DENSEST;
         const now = (Date.now() - start) / 1000;
         const [shortest, longest] = kind.seconds;
-        for (let n = Math.floor((now - longest) / kind.every) - 1; n <= now / kind.every; n++) {
+        for (let n = Math.floor((now - longest) / every) - 1; n <= now / every; n++) {
           const random = generator(index, n);
-          const born = (n + random()) * kind.every;
+          const born = (n + random()) * every;
           const seconds = random(shortest, longest);
           const age = now - born;
           if (shown.has(n) || age < 0 || age >= seconds) continue;
+          // Also remember the left out ones: a resize must not make them appear halfway through.
+          shown.add(n);
+          if (random() >= share) continue;
 
           const el = document.createElement('i');
           const at = kind.look(el, random, n);
@@ -89,7 +108,6 @@
           );
           flight.currentTime = age * 1000;
           flight.onfinish = () => el.remove();
-          shown.add(n);
         }
       }
 
