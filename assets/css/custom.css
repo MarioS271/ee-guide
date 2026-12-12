@@ -21,20 +21,20 @@
 .formulas td:nth-child(3) a { display: block; text-decoration: underline; }
 
 .home { text-align: center; }
-/* Always three tiles above two, centred: six columns, each tile spans two. The tiles shrink with
-   the available width. */
-.tiles {
-  container-type: inline-size; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.5rem, 3vw, 2rem); max-width: 46rem; margin: 3rem auto;
-}
+/* Three tiles above two, centred: six columns, each tile spans two. */
+.tiles { display: grid; grid-template-columns: repeat(6, 6rem); justify-content: center; gap: 2rem; margin: 3rem 0; }
 .tile {
   grid-column: span 2; aspect-ratio: 1; min-width: 0;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
   border: 1px solid rgb(128 128 128 / .35); border-radius: 1rem; padding: .25rem;
-  font-size: clamp(.65rem, 2.6cqi, 1.2rem); font-weight: 600; text-align: center; overflow-wrap: anywhere; hyphens: auto;
-  transition: border-color .15s, transform .15s;
+  font-size: 1.2rem; font-weight: 600; text-align: center; transition: border-color .15s, transform .15s;
 }
 .tile:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+/* Two columns below 900px, one where two do not fit beside the page padding */
+@media (max-width: 899px) {
+  .tiles { display: flex; flex-wrap: wrap; max-width: 30rem; margin-inline: auto; }
+  .tiles .tile { width: 14rem; }
+}
 .tile:hover { border-color: currentColor; transform: translateY(-4px); }
 .tile svg { width: 50%; height: 50%; }
 
@@ -296,3 +296,54 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 .home-title b { font-weight: inherit; color: #0f172a; }
 .dark .home-title { color: #8b93a1; }
 .dark .home-title b { color: #fff; }
+
+/* Narrower than two tiles: a list of full-width rows, icon and title centred together */
+@media (max-width: 559px) {
+  .tiles { flex-direction: column; flex-wrap: nowrap; max-width: none; gap: .75rem; margin-block: 2rem; }
+  .tiles .tile { width: 100%; aspect-ratio: auto; flex-direction: row; gap: .75rem; min-height: 5.5rem; padding: 1rem; }
+  .tiles .tile svg { flex: none; width: 2rem; height: 2rem; }
+}
+
+/* The menu titles need 1060px. Hextra switches to the burger menu below 768px; between the two widths
+   the navbar and the sidebar behave like on a phone, too. Opening and closing is Hextra's menu.js,
+   the state is read from its "open" class on the burger icon. */
+@media (min-width: 768px) and (max-width: 1059px) {
+  .hextra-nav-container nav > a[class*="md:inline-flex"] { display: none; }
+  .hextra-nav-container .hextra-hamburger-menu { display: block; }
+
+  .hextra-sidebar-container {
+    display: flex; position: fixed; inset: 0; z-index: 15; width: 100%; padding-top: var(--hextra-navbar-height);
+    background: #fff; overscroll-behavior: contain; transform: translate3d(0, -100%, 0); visibility: hidden;
+    transition: transform .4s cubic-bezier(.52, .16, .04, 1), visibility .4s;
+  }
+  .dark .hextra-sidebar-container { background: #111; }
+  body:has(.hextra-hamburger-menu svg.open) { overflow: hidden; }
+  body:has(.hextra-hamburger-menu svg.open) .hextra-sidebar-container { transform: none; visibility: visible; }
+
+  /* The list with the main menu instead of the page tree */
+  .hextra-sidebar-container .hextra-scrollbar { height: auto; min-height: 0; }
+  .hextra-sidebar-container .hextra-scrollbar > ul[class*="md:hidden"] { display: flex; }
+  .hextra-sidebar-container .hextra-scrollbar > ul[class*="max-md:hidden"],
+  .hextra-sidebar-container .hextra-scrollbar > div { display: none; }
+}
+
+/* Below 350px the guide is not usable: a notice covers the page */
+@media (max-width: 349px) {
+  html { overflow: hidden; scrollbar-gutter: auto; }
+  body::after {
+    content: "Sorry, hier ist es zu eng.\A\A Der EE-Guide braucht mindestens 350 px Breite. Dreh dein Gerät ins Querformat oder nimm einen größeren Bildschirm.";
+    white-space: pre-wrap; position: fixed; inset: 0; z-index: 100; padding: 1.5rem;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 1.05rem; font-weight: 600; background: #fff; color: #0f172a;
+  }
+  .dark body::after { background: #111; color: #f1f5f9; }
+}
+
+/* The search field stays a field down to 600px; Hextra shrinks it to an icon below 768px already */
+@media (min-width: 600px) and (max-width: 767px) {
+  .hextra-search-trigger { justify-content: flex-start; gap: .5rem; width: 12rem; padding: .5rem .75rem; font-size: .875rem; line-height: 1.25; color: #6b7280; background: rgb(0 0 0 / .05); }
+  .dark .hextra-search-trigger { color: #9ca3af; background: rgb(249 250 251 / .1); }
+  .hextra-search-trigger-icon { width: 1rem; height: 1rem; opacity: .6; }
+  .hextra-search-trigger-label { display: inline; }
+  .hextra-search-trigger-kbd { display: inline-flex; }
+}
