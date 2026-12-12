@@ -62,8 +62,8 @@ html:has(#formula-popup[open]) { overflow: hidden; }
 /* The room for the scrollbar stays reserved, so nothing moves while the popup locks scrolling */
 html { scrollbar-gutter: stable; }
 #formula-popup .close {
-  position: sticky; top: -1.25rem; z-index: 2; float: right; margin: -1.25rem -1.25rem 0 .5rem;
-  width: 2.25rem; height: 2.25rem; background: var(--popup-bg);
+  position: sticky; top: -1.25rem; z-index: 2; float: right; margin: -1.25rem -2.5rem 0 .25rem;
+  width: 2.25rem; height: 2.25rem; background: transparent;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.6rem; line-height: 1; border-radius: .5rem; cursor: pointer; transition: background .15s;
 }
@@ -98,7 +98,8 @@ html { scrollbar-gutter: stable; }
 #formula-popup .units td { border-width: 1px 0 0; font-size: 1rem; font-weight: 400; }
 
 /* The body scrolls, the dialog clips the scrollbar at its rounded corners */
-#formula-popup .body { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; padding: 2rem; }
+#formula-popup .body { max-height: 88vh; overflow: hidden auto; overscroll-behavior: contain; padding: 2rem 3.25rem; }
+/* The close button sits in the right padding, so scrolled content never runs below it */
 #formula-popup .body::-webkit-scrollbar { width: 9px; }
 #formula-popup .body::-webkit-scrollbar-track { background: transparent; }
 #formula-popup .body::-webkit-scrollbar-thumb {
@@ -198,7 +199,7 @@ body { background: transparent; }
 }
 .dark .hextra-nav-container-blur { background-color: rgb(17 17 17 / .65) !important; }
 
-#formula-popup, #formula-popup .close {
+#formula-popup {
   background: color-mix(in srgb, var(--popup-bg) 78%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
 }
@@ -240,9 +241,8 @@ body { background: transparent; }
 .background-toggle[aria-pressed="false"] { opacity: .55; }
 .background-toggle[aria-pressed="false"] .slash { display: inline; }
 
-/* Light mode: a solid popup. Glass over the darkened page looks grey there, and the close button,
-   which needs a surface to cover scrolled content, would stand out as a white box. */
-html:not(.dark) #formula-popup, html:not(.dark) #formula-popup .close {
+/* Light mode: a solid popup. Glass over the darkened page looks grey there. */
+html:not(.dark) #formula-popup {
   background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 html:not(.dark) #formula-popup .close:hover { background: #e5e5e5; }
