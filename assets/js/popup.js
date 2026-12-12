@@ -4,6 +4,9 @@
   const formulas = JSON.parse(document.getElementById("formula-data").textContent);
   const placeholder = /«(\w+)»/g;
   let currentVariables;
+  // Pending "show the variable again" timers of tapped units
+  const timers = new Map();
+  const tapDuration = 3000;
 
   function create(tag, className, text) {
     const el = document.createElement(tag);
@@ -37,9 +40,33 @@
     return { left, top, width: right - left, height: bottom - top };
   }
 
+  function showUnit(el, unit, width) {
+    // A unit much wider than the variable pushes the neighbours aside.
+    const unitWidth = unit.offsetWidth;
+    if (unitWidth > width * 1.7) el.style.margin = `0 ${(unitWidth - width) / 2 + 2}px`;
+    el.classList.add("shows-unit");
+  }
+
+  function showVariable(el) {
+    el.style.margin = "";
+    el.classList.remove("shows-unit");
+  }
+
+  function clearTimers() {
+    for (const [el, timer] of timers) {
+      clearTimeout(timer);
+      showVariable(el);
+    }
+    timers.clear();
+  }
+
+  // Short vibration; browsers without the Vibration API (Safari) stay silent.
+  const tick = () => navigator.vibrate?.(15);
+
   // Puts a fixed hover area over every variable. It stays in place while the formula
   // makes room for a wide unit.
   function buildHitAreas() {
+    clearTimers();
     for (const old of popup.querySelectorAll(".hit, .unit")) old.remove();
     for (const view of popup.querySelectorAll(".formula-view")) {
       const origin = view.getBoundingClientRect();
@@ -57,20 +84,34 @@
         el.append(unit);
 
         const hit = create("span", "hit");
-        const width = Math.max(glyphs.width + 4, 18);
+        // Fingers need a larger target than a mouse pointer.
+        const touch = matchMedia("(pointer: coarse)").matches;
+        const width = Math.max(glyphs.width + 4, touch ? 32 : 18);
+        const height = Math.max(glyphs.height, touch ? 32 : 0);
         hit.style.left = `${glyphs.left - origin.left - (width - glyphs.width) / 2}px`;
-        hit.style.top = `${glyphs.top - origin.top}px`;
+        hit.style.top = `${glyphs.top - origin.top - (height - glyphs.height) / 2}px`;
         hit.style.width = `${width}px`;
-        hit.style.height = `${glyphs.height}px`;
-        hit.addEventListener("pointerenter", () => {
-          // A unit much wider than the variable pushes the neighbours aside.
-          const unitWidth = unit.offsetWidth;
-          if (unitWidth > glyphs.width * 1.7) el.style.margin = `0 ${(unitWidth - glyphs.width) / 2 + 2}px`;
-          el.classList.add("shows-unit");
+        hit.style.height = `${height}px`;
+        // Mouse: the unit is shown while hovering.
+        hit.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse") showUnit(el, unit, glyphs.width);
         });
-        hit.addEventListener("pointerleave", () => {
-          el.style.margin = "";
-          el.classList.remove("shows-unit");
+        hit.addEventListener("pointerleave", (event) => {
+          if (event.pointerType === "mouse") showVariable(el);
+        });
+        // Touch and pen: a tap shows the unit for a while, with a vibration at both switches.
+        hit.addEventListener("click", (event) => {
+          if (event.pointerType === "mouse") return;
+          clearTimeout(timers.get(el));
+          if (!timers.has(el)) {
+            showUnit(el, unit, glyphs.width);
+            tick();
+          }
+          timers.set(el, setTimeout(() => {
+            timers.delete(el);
+            showVariable(el);
+            tick();
+          }, tapDuration));
         });
         view.append(hit);
       }
@@ -110,6 +151,15 @@
       })
     );
 
+    const related = popup.querySelector(".related");
+    related.hidden = !formula.related.url;
+    if (formula.related.url) {
+      const link = related.querySelector("a");
+      link.href = formula.related.url;
+      link.textContent = formula.related.title;
+      link.className = formula.related.level ? `leveled level-${formula.related.level}` : "";
+    }
+
     popup.showModal();
     popup.focus(); // otherwise the close button gets a focus ring when opening
     popup.querySelector(".body").scrollTop = 0;
@@ -124,4 +174,5 @@
   }
   window.addEventListener("resize", () => popup.open && buildHitAreas());
   popup.querySelector(".close").addEventListener("click", () => popup.close());
+  popup.addEventListener("close", clearTimers);
 })();

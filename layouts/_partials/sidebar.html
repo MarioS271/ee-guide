@@ -1,5 +1,6 @@
 {{- /* Copy of the Hextra v0.13.0 sidebar with one change: sections whose pages have a
-       knowledge level are listed by level instead of by folder (see "sidebar-levels").
+       knowledge level are listed by level instead of by folder (see "sidebar-levels"), and the list in the
+       burger menu starts collapsed.
        Compare with the theme file when updating Hextra.
        Copyright (c) 2023 Xin, MIT License: third-party-licenses/hextra.txt */ -}}
 {{- $context := .context -}}
@@ -80,7 +81,7 @@
     {{- range $context.RegularPagesRecursive }}{{ if .Params.level }}{{ $leveled = true }}{{ end }}{{ end -}}
   {{- end -}}
   {{- if $leveled -}}
-    {{- template "sidebar-levels" dict "context" $context "pageURL" $pageURL "level" $level -}}
+    {{- template "sidebar-levels" dict "context" $context "pageURL" $pageURL "level" $level "toc" $toc -}}
   {{- else -}}
   {{- $useMainMenu := and (eq $level 0) $toc -}}
   {{- $mainMenuEntries := slice -}}
@@ -183,7 +184,8 @@
               </li>
             {{- else -}}
               {{- $active := eq (strings.TrimSuffix "/" $pageURL) (strings.TrimSuffix "/" $item.RelPermalink) -}}
-              {{- $shouldOpen := or ($item.Params.sidebar.open) ($item.IsAncestor $page) $active | default true }}
+              {{- /* toc: the list in the burger menu, everything starts collapsed */ -}}
+            {{- $shouldOpen := not $toc }}
               <li class="{{ if $shouldOpen }}open{{ end }}">
                 {{- template "sidebar-item-link" dict "context" $item "active" $active "open" $shouldOpen "title" (index $entry "title") "link" $item.RelPermalink -}}
                 {{- if and $toc $active (ne $item.Params.toc false) -}}
@@ -228,7 +230,8 @@
             </li>
           {{- else -}}
             {{- $active := eq $pageURL .RelPermalink -}}
-            {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true }}
+            {{- /* toc: the list in the burger menu, everything starts collapsed */ -}}
+            {{- $shouldOpen := not $toc }}
             <li class="{{ if $shouldOpen }}open{{ end }}">
               {{- $linkTitle := partial "utils/title" . -}}
               {{- template "sidebar-item-link" dict "context" . "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
@@ -245,7 +248,8 @@
         <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'>
           {{- range $items.ByWeight }}
             {{- $active := eq $pageURL .RelPermalink -}}
-            {{- $shouldOpen := or (.Params.sidebar.open) (.IsAncestor $page) $active | default true }}
+            {{- /* toc: the list in the burger menu, everything starts collapsed */ -}}
+            {{- $shouldOpen := not $toc }}
             {{- $linkTitle := partial "utils/title" . -}}
             <li class="hx:flex hx:flex-col {{ if $shouldOpen }}open{{ end }}">
               {{- template "sidebar-item-link" dict "context" . "active" $active "open" $shouldOpen "title" $linkTitle "link" .RelPermalink -}}
@@ -263,7 +267,8 @@
 {{- end -}}
 
 {{- define "sidebar-levels" -}}
-  {{- /* One collapsible group per knowledge level, open by default. */ -}}
+  {{- /* One collapsible group per knowledge level, open in the side column, closed in the burger menu. */ -}}
+  {{- $collapsed := .toc -}}
   {{- $pages := .context.RegularPagesRecursive.ByWeight -}}
   {{- $pageURL := .pageURL -}}
   {{- $levels := slice -}}
@@ -271,7 +276,7 @@
   {{- if gt .level 0 }}<div class="hextra-sidebar-children hx:overflow-hidden hx:ltr:pl-3"><ul class="hx:flex hx:flex-col hx:gap-1">{{ end -}}
   {{- range $l := sort (uniq $levels) }}
     <li>
-      <details class="sidebar-group leveled level-{{ $l }}" open>
+      <details class="sidebar-group leveled level-{{ $l }}"{{ if not $collapsed }} open{{ end }}>
         <summary>{{ if $l }}Stufe {{ $l }}{{ else }}Weitere Seiten{{ end }}</summary>
         <ul class="hx:flex hx:flex-col hx:gap-1">
         {{- range $pages -}}

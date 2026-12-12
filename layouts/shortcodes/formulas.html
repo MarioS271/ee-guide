@@ -44,6 +44,7 @@
       <table class="units"><tbody></tbody></table>
       <h3>Umformungen</h3>
       <ul class="rearrangements"></ul>
+      <p class="related"><strong>Related:</strong> <a></a></p>
     </div>
   </dialog>
   {{- range sort $topics "order" }}
@@ -79,7 +80,12 @@
           {{- $search = printf "%s %s %s %s" $search $v.name $unit.symbol $unit.name -}}
         {{- end -}}
         {{- if isset $popupData $id }}{{ errorf "data/formulas: the id %q is used twice" $id }}{{ end -}}
-        {{- $popupData = merge $popupData (dict $id (dict "name" .name "formula" .formula "expanded" .expanded "description" .description "rearrangements" .rearrangements "variables" $variables)) }}
+        {{- $related := dict -}}
+        {{- with .related -}}
+          {{- $target := partial "theory-page.html" . -}}
+          {{- with $target }}{{ $related = dict "url" .RelPermalink "title" .LinkTitle "level" .Params.level }}{{ end -}}
+        {{- end -}}
+        {{- $popupData = merge $popupData (dict $id (dict "related" $related "name" .name "formula" .formula "expanded" .expanded "description" .description "rearrangements" .rearrangements "variables" $variables)) }}
         <tr id="{{ $id }}" data-search="{{ delimit (slice .name $topic $group (.keywords | default "") $search) " " }}">
           <td><button type="button" class="open" aria-haspopup="dialog">{{ .name }}</button></td>
           {{- /* Display style, otherwise the limits of a sum stand beside the sign */ -}}
@@ -87,9 +93,7 @@
           {{- /* KaTeX layout instead of the browser's MathML: the sum sign gets its full size */}}
           <td>{{ transform.ToMath $tex (dict "output" "htmlAndMathml") }}</td>
           <td>
-            {{- with .related -}}
-              {{- $target := partial "theory-page.html" . }}{{ with $target }}<a{{ with .Params.level }} class="leveled level-{{ . }}"{{ end }} href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
-            {{- end -}}
+            {{- with $related.url }}<a{{ with $related.level }} class="leveled level-{{ . }}"{{ end }} href="{{ . }}">{{ $related.title }}</a>{{ end -}}
           </td>
         </tr>
         {{- end }}

@@ -347,3 +347,30 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .hextra-search-trigger-label { display: inline; }
   .hextra-search-trigger-kbd { display: inline-flex; }
 }
+
+/* Formula collection and components: both side columns of 16rem appear and disappear together at 1150px.
+   Without this the right one goes at 1280px and the left one at 1060px. */
+@media (min-width: 1150px) and (max-width: 1279px) {
+  body:has(.formulas, .components) #content { padding-right: 19rem; }
+}
+@media (min-width: 1060px) and (max-width: 1149px) {
+  body:has(.formulas, .components) .hextra-sidebar-container { display: none; }
+}
+
+/* The related page is always in the popup; narrow screens drop its table column */
+#formula-popup .related { margin-top: 1.5rem; }
+#formula-popup .related a { text-decoration: underline; text-underline-offset: 3px; }
+#formula-popup .related a:hover { color: var(--level, inherit); }
+@media (max-width: 599px) {
+  .formulas section table { min-width: 0; }
+  .formulas .c-name { width: 45%; }
+  .formulas .c-formula { width: 55%; }
+  .formulas .c-related { width: 0; }
+  .formulas section thead th:nth-child(3), .formulas section td:nth-child(3) { display: none; }
+}
+
+/* Phones: no hairline below the navbar. Hextra draws it as a shadow (white in dark mode), which
+   stands out on dense screens. */
+@media (max-width: 767px), (pointer: coarse) {
+  .hextra-nav-container-blur { box-shadow: none !important; }
+}
