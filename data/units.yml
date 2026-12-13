@@ -14,3 +14,25 @@ watt: { symbol: 'W', name: 'Watt' }
 watt_second: { symbol: 'Ws', name: 'Wattsekunde' }
 ampere_per_square_millimeter: { symbol: 'A/mm²', name: 'Ampere pro Quadratmillimeter' }
 siemens_meter_per_square_millimeter: { symbol: 'Sm/mm²', name: 'Siemens mal Meter pro Quadratmillimeter' }
+farad: { symbol: 'F', name: 'Farad' }
+henry: { symbol: 'H', name: 'Henry' }
+hertz: { symbol: 'Hz', name: 'Hertz' }
+per_second: { symbol: '1/s', name: 'pro Sekunde' }
+radian: { symbol: 'rad', name: 'Radiant' }
+square_meter: { symbol: 'm²', name: 'Quadratmeter' }
+newton: { symbol: 'N', name: 'Newton' }
+joule: { symbol: 'J', name: 'Joule' }
+joule_per_cubic_meter: { symbol: 'J/m³', name: 'Joule pro Kubikmeter' }
+volt_per_meter: { symbol: 'V/m', name: 'Volt pro Meter' }
+farad_per_meter: { symbol: 'F/m', name: 'Farad pro Meter' }
+henry_per_meter: { symbol: 'H/m', name: 'Henry pro Meter' }
+coulomb_per_square_meter: { symbol: 'C/m²', name: 'Coulomb pro Quadratmeter' }
+ampere_per_meter: { symbol: 'A/m', name: 'Ampere pro Meter' }
+weber: { symbol: 'Wb', name: 'Weber (Voltsekunde)' }
+meter_per_second: { symbol: 'm/s', name: 'Meter pro Sekunde' }
+volt_ampere: { symbol: 'VA', name: 'Voltampere' }
+var: { symbol: 'var', name: 'Volt-Ampere reaktiv' }
+decibel: { symbol: 'dB', name: 'Dezibel' }
+bit: { symbol: 'bit', name: 'Bit' }
+kelvin: { symbol: 'K', name: 'Kelvin' }
+kelvin_per_watt: { symbol: 'K/W', name: 'Kelvin pro Watt' }

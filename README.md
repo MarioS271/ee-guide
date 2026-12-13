@@ -29,28 +29,30 @@ Die Seite läuft dann unter <http://localhost:1313> und lädt bei Änderungen ne
 
 ### Theorieseite
 
-Eine Seite liegt in einem Stufenordner, z. B. `content/electronics-theory/level-1/04_ohms-law.md`:
+Eine Seite liegt in einem Themenordner, z. B. `content/electronics-theory/01_basics/04_ohms-law.md`:
 
 ```yaml
 ---
 title: Das ohmsche Gesetz
 description: Wie Strom, Spannung und Widerstand zusammenhängen
-weight: 4          # Reihenfolge innerhalb der Stufe
+weight: 4          # Reihenfolge innerhalb des Themas
 slug: ohms-law     # Adresse ohne Nummer
 math: true
+requires:          # Seiten, die man vorher kennen sollte
+  - electronics-theory/current-and-voltage
+  - electronics-theory/resistance
 ---
 ```
 
-Die Stufe ergibt sich aus dem Ordner. Ein neuer Stufenordner braucht eine `_index.md`:
+Seiten ohne Thema, etwa die Einführung eines Bereichs, liegen direkt im Bereichsordner. Ein Themenordner heißt `NN_name` und braucht eine `_index.md`; `weight` (gleich der Nummer) bestimmt die Reihenfolge und damit die Farbe, `slug` ist die Adresse ohne Nummer:
 
 ```yaml
 ---
-title: Stufe 1
+title: Grundlagen
 weight: 1
+slug: basics
 sidebar:
   open: true
-cascade:
-  level: 1
 ---
 
 {{< categories >}}
@@ -61,7 +63,7 @@ Bausteine im Text:
 | Schreibweise | Wirkung |
 |---|---|
 | `[Text]({{< electronics-theory "ohms-law" >}})` | Link auf eine Seite; der Name des Bausteins ist der Bereichsordner |
-| `{{< circuit "series" >}}` | Schaltbild aus `assets/circuits/series.svg` |
+| `{{< diagram "electronics-theory/dc-networks/series" >}}` | Zeichnung aus `assets/diagrams/electronics-theory/dc-networks/series.svg` |
 | `$$ … $$`, `$ … $` | Formel (LaTeX) |
 
 ### Formel

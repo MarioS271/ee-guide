@@ -1,0 +1,28 @@
+title: Messreihen
+order: 4
+
+variables:
+  xm: { tex: '\bar{x}', name: 'Mittelwert', unit: none }
+  xi: { tex: 'x_i', name: 'einzelner Messwert', unit: none }
+  n: { tex: 'n', name: 'Anzahl der Messungen', unit: none }
+  s: { tex: 's', name: 'Standardabweichung', unit: none }
+  sm: { tex: 's_{\bar{x}}', name: 'Standardfehler des Mittelwerts', unit: none }
+
+formulas:
+  - id: arithmetic-mean
+    name: 'Arithmetischer Mittelwert'
+    formula: '«xm» = \frac{1}{«n»} \sum_{i=1}^{«n»} «xi»'
+    expanded: '\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n}'
+    description: 'Bester Schätzwert bei zufälligen Fehlern.'
+    related: measurement-technology/statistics
+  - id: standard-deviation
+    name: 'Standardabweichung'
+    formula: '«s» = \sqrt{\frac{1}{«n» - 1} \sum_{i=1}^{«n»} («xi» - «xm»)^2}'
+    expanded: 's = \sqrt{\frac{(x_1 - \bar{x})^2 + \dots + (x_n - \bar{x})^2}{n - 1}}'
+    description: 'Streuung der einzelnen Messwerte.'
+    related: measurement-technology/statistics
+  - id: standard-error
+    name: 'Standardfehler'
+    formula: '«sm» = \frac{«s»}{\sqrt{«n»}}'
+    description: 'Unsicherheit des Mittelwerts.'
+    related: measurement-technology/statistics

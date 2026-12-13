@@ -1,0 +1,26 @@
+{{- /* Previous and next page below a theory page, through the whole reader section in sidebar order:
+       the pages without category, then category by category. */ -}}
+{{- $section := .FirstSection -}}
+{{- $pages := slice -}}
+{{- range $section.RegularPages.ByWeight }}{{ $pages = $pages | append . }}{{ end -}}
+{{- range $section.Sections.ByWeight -}}
+  {{- range .RegularPages.ByWeight }}{{ $pages = $pages | append . }}{{ end -}}
+{{- end -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- range $i, $p := $pages -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+    {{- if lt $i (sub (len $pages) 1) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $prev $next }}
+<nav class="pager" aria-label="Seiten blättern">
+  {{- with $prev }}
+  <a class="pager-prev cat cat-{{ partial "category.html" . }}" href="{{ .RelPermalink }}" rel="prev"><span>← Vorherige Seite</span>{{ .LinkTitle }}</a>
+  {{- end }}
+  {{- with $next }}
+  <a class="pager-next cat cat-{{ partial "category.html" . }}" href="{{ .RelPermalink }}" rel="next"><span>Nächste Seite →</span>{{ .LinkTitle }}</a>
+  {{- end }}
+</nav>
+{{- end }}

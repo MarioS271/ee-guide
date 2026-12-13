@@ -1,0 +1,72 @@
+title: Netzteile und Schaltwandler
+order: 6
+
+variables:
+  UA: { tex: 'U_A', name: 'Ausgangsspannung', unit: volt }
+  UE: { tex: 'U_E', name: 'Eingangsspannung', unit: volt }
+  U1: { tex: 'U_1', name: 'Primärspannung', unit: volt }
+  U2: { tex: 'U_2', name: 'Sekundärspannung', unit: volt }
+  N1: { tex: 'N_1', name: 'Windungen primär', unit: none }
+  N2: { tex: 'N_2', name: 'Windungen sekundär', unit: none }
+  ton: { tex: 't_{on}', name: 'Einschaltzeit', unit: second }
+  toff: { tex: 't_{off}', name: 'Ausschaltzeit', unit: second }
+  T: { tex: 'T', name: 'Periodendauer', unit: second }
+  dI: { tex: '\Delta I', name: 'Stromänderung', unit: ampere }
+  UL: { tex: 'U_L', name: 'Spannung an der Spule', unit: volt }
+  L: { tex: 'L', name: 'Induktivität', unit: henry }
+  dU: { tex: '\Delta U', name: 'Welligkeit', unit: volt }
+  I: { tex: 'I', name: 'Laststrom', unit: ampere }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  t: { tex: 't', name: 'Zeit', unit: second }
+  P: { tex: 'P_V', name: 'Verlustleistung', unit: watt }
+
+formulas:
+  - id: transformer-ratio
+    name: 'Transformator'
+    formula: '\frac{«U1»}{«U2»} = \frac{«N1»}{«N2»}'
+    description: 'Spannungen verhalten sich wie die Windungszahlen.'
+    related: electronics-theory/power-supplies
+  - id: smoothing-ripple
+    name: 'Welligkeit nach dem Brückengleichrichter'
+    formula: '«dU» \approx \frac{«I»}{«C» \cdot 100\,\mathrm{Hz}}'
+    description: 'Näherung für 50-Hz-Netz.'
+    related: electronics-theory/power-supplies
+  - id: linear-regulator-loss
+    name: 'Verlust im Linearregler'
+    formula: '«P» = («UE» - «UA») \cdot «I»'
+    description: 'Die überschüssige Spannung wird zu Wärme.'
+    related: electronics-theory/power-supplies
+  - id: inductor-ripple
+    name: 'Stromänderung in der Spule'
+    formula: '«dI» = \frac{«UL» \cdot «ton»}{«L»}'
+    description: 'Bei konstanter Spannung steigt der Strom gleichmäßig.'
+    rearrangements:
+      - tex: '«L» = \frac{«UL» \cdot «ton»}{«dI»}'
+        text: 'Induktivität'
+    related: electronics-theory/switching-converters
+  - id: buck-converter
+    name: 'Abwärtswandler'
+    formula: '«UA» = «UE» \cdot \frac{«ton»}{«T»}'
+    description: 'Ideal, ohne Verluste.'
+    related: electronics-theory/switching-converters
+  - id: boost-converter
+    name: 'Aufwärtswandler'
+    formula: '«UA» = «UE» \cdot \frac{«T»}{«toff»}'
+    description: 'Ideal, ohne Verluste.'
+    related: electronics-theory/switching-converters
+  - id: inverting-converter
+    name: 'Invertierender Wandler'
+    formula: '«UA» = -«UE» \cdot \frac{«ton»}{«toff»}'
+    description: 'Die Ausgangsspannung ist negativ.'
+    related: electronics-theory/switching-converters
+  - id: sepic-converter
+    name: 'SEPIC-Wandler'
+    formula: '«UA» = «UE» \cdot \frac{«ton»}{«toff»}'
+    description: 'Höher oder tiefer als der Eingang, ohne Umpolung.'
+    related: electronics-theory/sepic
+  - id: timer-interval
+    name: 'Zeitabschnitt des NE555'
+    formula: '«t» = 0{,}693 \cdot «R» \cdot «C»'
+    description: 'Laden oder Entladen zwischen einem und zwei Dritteln der Versorgung.'
+    related: electronics-theory/sepic

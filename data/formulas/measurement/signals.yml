@@ -1,0 +1,40 @@
+title: Signale und Abtastung
+order: 3
+
+variables:
+  U: { tex: 'U', name: 'Effektivwert', unit: volt }
+  N: { tex: 'N', name: 'Anzahl Abtastwerte', unit: none }
+  ui: { tex: 'u_i', name: 'Abtastwert', unit: volt }
+  Udc: { tex: 'U_{DC}', name: 'Gleichanteil', unit: volt }
+  Us: { tex: '\hat{U}', name: 'Scheitelwert', unit: volt }
+  P: { tex: 'P', name: 'Wirkleistung', unit: watt }
+  pn: { tex: 'u_n i_n', name: 'Momentanleistung eines Abtastwerts', unit: watt }
+  s: { tex: 's', name: 'Stufenhöhe', unit: volt }
+  W: { tex: 'W', name: 'Wertebereich', unit: volt }
+  n: { tex: 'n', name: 'Auflösung', unit: bit }
+  d: { tex: 'd', name: 'Digitalwert', unit: none }
+  Ua: { tex: 'U_{ADC}', name: 'Spannung am Wandler', unit: volt }
+  Eq: { tex: 'E_q', name: 'Quantisierungsfehler', unit: volt }
+
+formulas:
+  - id: power-samples
+    name: 'Wirkleistung aus Abtastwerten'
+    formula: '«P» \approx \frac{1}{«N»} \sum_{n=1}^{N} «pn»'
+    expanded: 'P \approx \frac{u_1 i_1 + u_2 i_2 + \dots + u_N i_N}{N}'
+    description: 'Mittelwert der Momentanleistung, für jede Kurvenform.'
+    related: measurement-technology/analog-digital-converter
+  - id: quantisation-step
+    name: 'Quantisierungsstufe'
+    formula: '«s» = \frac{«W»}{2^{«n»} - 1}'
+    description: 'Spannung je Schritt eines Wandlers.'
+    related: measurement-technology/analog-digital-converter
+  - id: digital-value
+    name: 'Digitalwert'
+    formula: '«d» = \frac{«Ua»}{«s»}'
+    description: 'Auf eine ganze Zahl gerundet.'
+    related: measurement-technology/analog-digital-converter
+  - id: quantisation-error
+    name: 'Maximaler Quantisierungsfehler'
+    formula: '|«Eq»| \leq \frac{«s»}{2}'
+    description: 'Durch das Runden höchstens eine halbe Stufe.'
+    related: measurement-technology/analog-digital-converter

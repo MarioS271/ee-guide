@@ -1,18 +1,17 @@
-{{- /* Clickable cards for all pages below this section, one heading per knowledge level.
-       Grouped by hand: GroupByParam returns nothing for the integer value "level". */ -}}
-{{- $pages := .Page.RegularPagesRecursive.ByWeight -}}
-{{- $levels := slice -}}
-{{- range $pages }}{{ $levels = $levels | append (int (.Params.level | default 0)) }}{{ end -}}
-{{- range $level := sort (uniq $levels) }}
-{{- if $level }}
-<h2 class="category" id="level-{{ $level }}">Stufe {{ $level }}</h2>
+{{- /* Clickable cards: first the pages that stand directly in this section, without a heading, then one
+       heading per category (sub-folder). */ -}}
+{{- $groups := slice (dict "title" "" "page" .Page "pages" .Page.RegularPages.ByWeight) -}}
+{{- range .Page.Sections.ByWeight }}{{ $groups = $groups | append (dict "title" .Title "page" . "pages" .RegularPages.ByWeight) }}{{ end -}}
+{{- range $group := $groups }}
+{{- $number := partial "category.html" $group.page }}
+{{- with $group.title }}
+<h2 class="category cat cat-{{ $number }}" id="{{ anchorize . }}">{{ . }}</h2>
 {{- end }}
+{{- with $group.pages }}
 <div class="cards not-prose">
-  {{- range $pages }}
-  {{- if eq (int (.Params.level | default 0)) $level }}
-  <a class="card{{ if $level }} leveled level-{{ $level }}{{ end }}" href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a>
-  {{- end }}
+  {{- range . }}
+  <a class="card{{ if $number }} cat cat-{{ $number }}{{ end }}" href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong>{{ with .Description }}<span>{{ . }}</span>{{ end }}</a>
   {{- end }}
 </div>
 {{- end }}
-{{- if not $pages }}<p>Keine Seiten.</p>{{ end }}
+{{- end }}

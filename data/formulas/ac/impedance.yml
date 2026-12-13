@@ -1,0 +1,65 @@
+title: Impedanz und Admittanz
+order: 4
+
+variables:
+  XL: { tex: 'X_L', name: 'induktiver Blindwiderstand', unit: ohm }
+  XC: { tex: 'X_C', name: 'kapazitiver Blindwiderstand', unit: ohm }
+  w: { tex: '\omega', name: 'Kreisfrequenz', unit: per_second }
+  L: { tex: 'L', name: 'Induktivität', unit: henry }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  Z: { tex: '\underline{Z}', name: 'Impedanz', unit: ohm }
+  Y: { tex: '\underline{Y}', name: 'Admittanz', unit: siemens }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  X: { tex: 'X', name: 'Blindwiderstand', unit: ohm }
+  G: { tex: 'G', name: 'Wirkleitwert', unit: siemens }
+  B: { tex: 'B', name: 'Blindleitwert', unit: siemens }
+  U: { tex: '\underline{U}', name: 'Spannung', unit: volt }
+  I: { tex: '\underline{I}', name: 'Strom', unit: ampere }
+
+formulas:
+  - id: inductive-reactance
+    name: 'Induktiver Blindwiderstand'
+    formula: '«XL» = «w» «L»'
+    description: 'Wächst mit der Frequenz.'
+    rearrangements:
+      - tex: '«L» = \frac{«XL»}{«w»}'
+        text: 'Induktivität'
+    related: electronics-theory/reactance
+  - id: capacitive-reactance
+    name: 'Kapazitiver Blindwiderstand'
+    formula: '«XC» = -\frac{1}{«w» «C»}'
+    description: 'Sinkt mit der Frequenz. Das Minus steht für die Phasenlage.'
+    rearrangements:
+      - tex: '«C» = -\frac{1}{«w» «XC»}'
+        text: 'Kapazität'
+    related: electronics-theory/reactance
+  - id: complex-ohm
+    name: 'Ohmsches Gesetz bei Wechselstrom'
+    formula: '«Z» = \frac{«U»}{«I»}'
+    description: 'Gilt mit komplexen Größen.'
+    related: electronics-theory/reactance
+  - id: impedance
+    name: 'Impedanz'
+    formula: '«Z» = «R» + j «X»'
+    description: 'Wirk- und Blindanteil des Widerstands.'
+    related: electronics-theory/reactance
+  - id: admittance
+    name: 'Admittanz'
+    formula: '«Y» = \frac{1}{«Z»}'
+    description: 'Komplexer Leitwert.'
+    related: electronics-theory/reactance
+  - id: admittance-parts
+    name: 'Teile der Admittanz'
+    formula: '«Y» = «G» + j «B»'
+    description: 'Wirk- und Blindanteil des Leitwerts.'
+    related: electronics-theory/reactance
+  - id: series-rlc
+    name: 'Impedanz der RLC-Reihenschaltung'
+    formula: '«Z» = «R» + j \left(«w» «L» - \frac{1}{«w» «C»}\right)'
+    description: 'In Serie addieren sich die Impedanzen.'
+    related: electronics-theory/reactance
+  - id: parallel-rlc
+    name: 'Admittanz der RLC-Parallelschaltung'
+    formula: '«Y» = \frac{1}{«R»} + j \left(«w» «C» - \frac{1}{«w» «L»}\right)'
+    description: 'Parallel addieren sich die Admittanzen.'
+    related: electronics-theory/reactance

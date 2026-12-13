@@ -1,0 +1,50 @@
+title: Sinusgrößen
+order: 1
+
+variables:
+  f: { tex: 'f', name: 'Frequenz', unit: hertz }
+  T: { tex: 'T', name: 'Periodendauer', unit: second }
+  w: { tex: '\omega', name: 'Kreisfrequenz', unit: per_second }
+  u: { tex: 'u', name: 'Momentanwert', unit: volt }
+  Us: { tex: '\hat{U}', name: 'Scheitelwert', unit: volt }
+  U: { tex: 'U', name: 'Effektivwert', unit: volt }
+  t: { tex: 't', name: 'Zeit', unit: second }
+  phi: { tex: '\varphi', name: 'Phasenwinkel', unit: radian }
+  lam: { tex: '\lambda', name: 'Wellenlänge', unit: meter }
+  c: { tex: 'c', name: 'Ausbreitungsgeschwindigkeit', unit: meter_per_second }
+
+formulas:
+  - id: frequency
+    name: 'Frequenz'
+    formula: '«f» = \frac{1}{«T»}'
+    description: 'Schwingungen je Sekunde.'
+    rearrangements:
+      - tex: '«T» = \frac{1}{«f»}'
+        text: 'Periodendauer'
+    related: electronics-theory/sine
+  - id: angular-frequency
+    name: 'Kreisfrequenz'
+    formula: '«w» = 2 \pi «f»'
+    description: 'Durchlaufener Winkel je Sekunde.'
+    rearrangements:
+      - tex: '«f» = \frac{«w»}{2 \pi}'
+        text: 'Frequenz'
+    related: electronics-theory/sine
+  - id: instantaneous-value
+    name: 'Momentanwert'
+    formula: '«u» = «Us» \cdot \sin(«w» «t» + «phi»)'
+    description: 'Spannung zum Zeitpunkt t.'
+    related: electronics-theory/sine
+  - id: peak-value
+    name: 'Scheitelwert beim Sinus'
+    formula: '«Us» = \sqrt{2} \cdot «U»'
+    description: 'Gilt nur für sinusförmige Größen.'
+    rearrangements:
+      - tex: '«U» = \frac{«Us»}{\sqrt{2}}'
+        text: 'Effektivwert'
+    related: electronics-theory/sine
+  - id: wavelength
+    name: 'Wellenlänge'
+    formula: '«lam» = \frac{«c»}{«f»}'
+    description: 'Für elektromagnetische Wellen im Vakuum ist c ≈ 3 · 10⁸ m/s.'
+    related: electronics-theory/sine

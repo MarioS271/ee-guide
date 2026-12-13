@@ -10,7 +10,6 @@ variables:
   J: { tex: 'J', name: 'Stromdichte', unit: ampere_per_square_millimeter }
   A: { tex: 'A', name: 'Leiterquerschnitt', unit: square_millimeter }
   d: { tex: 'd', name: 'Durchmesser', unit: millimeter }
-  pi: { tex: '\pi', name: 'Kreiszahl (3,1416)', unit: none }
 
 formulas:
   - id: charge
@@ -44,10 +43,10 @@ formulas:
     related: electronics-theory/current-and-voltage
   - id: cross-section
     name: Querschnitt eines runden Leiters
-    formula: '«A» = \frac{«d»^2 \cdot «pi»}{4}'
+    formula: '«A» = \frac{«d»^2 \cdot \pi}{4}'
     description: 'Querschnittsfläche eines runden Drahts aus seinem Durchmesser.'
     rearrangements:
-      - tex: '«d» = \sqrt{\frac{4 \cdot «A»}{«pi»}}'
+      - tex: '«d» = \sqrt{\frac{4 \cdot «A»}{\pi}}'
         text: 'Durchmesser aus dem Querschnitt'
     related: electronics-theory/current-and-voltage
     keywords: Draht Fläche

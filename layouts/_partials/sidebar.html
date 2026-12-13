@@ -1,5 +1,5 @@
-{{- /* Copy of the Hextra v0.13.0 sidebar with one change: sections whose pages have a
-       knowledge level are listed by level instead of by folder (see "sidebar-levels"), and the list in the
+{{- /* Copy of the Hextra v0.13.0 sidebar with one change: sections with categories list their own
+       pages first and then one coloured group per category (see "sidebar-categories"), and the list in the
        burger menu starts collapsed.
        Compare with the theme file when updating Hextra.
        Copyright (c) 2023 Xin, MIT License: third-party-licenses/hextra.txt */ -}}
@@ -76,12 +76,12 @@
   {{- $pageURL := .page.RelPermalink -}}
   {{- $level := .level -}}
   {{- $toc := .toc | default false -}}
-  {{- $leveled := false -}}
+  {{- $categorized := false -}}
   {{- if and $context.IsSection (not $context.IsHome) -}}
-    {{- range $context.RegularPagesRecursive }}{{ if .Params.level }}{{ $leveled = true }}{{ end }}{{ end -}}
+    {{- range $context.Sections }}{{ if .RegularPages }}{{ $categorized = true }}{{ end }}{{ end -}}
   {{- end -}}
-  {{- if $leveled -}}
-    {{- template "sidebar-levels" dict "context" $context "pageURL" $pageURL "level" $level "toc" $toc -}}
+  {{- if $categorized -}}
+    {{- template "sidebar-categories" dict "context" $context "pageURL" $pageURL "level" $level "toc" $toc -}}
   {{- else -}}
   {{- $useMainMenu := and (eq $level 0) $toc -}}
   {{- $mainMenuEntries := slice -}}
@@ -266,25 +266,26 @@
 {{- end -}}
 {{- end -}}
 
-{{- define "sidebar-levels" -}}
-  {{- /* One collapsible group per knowledge level, open in the side column, closed in the burger menu. */ -}}
+{{- define "sidebar-categories" -}}
+  {{- /* Pages without a category, then one collapsible group per category: open in the side column, closed
+       in the burger menu. */ -}}
   {{- $collapsed := .toc -}}
-  {{- $pages := .context.RegularPagesRecursive.ByWeight -}}
   {{- $pageURL := .pageURL -}}
-  {{- $levels := slice -}}
-  {{- range $pages }}{{ $levels = $levels | append (int (.Params.level | default 0)) }}{{ end -}}
   {{- if gt .level 0 }}<div class="hextra-sidebar-children hx:overflow-hidden hx:ltr:pl-3"><ul class="hx:flex hx:flex-col hx:gap-1">{{ end -}}
-  {{- range $l := sort (uniq $levels) }}
+  {{- range .context.RegularPages.ByWeight }}
+    <li class="hx:flex hx:flex-col">
+      {{- template "sidebar-item-link" dict "active" (eq $pageURL .RelPermalink) "open" false "title" .LinkTitle "link" .RelPermalink -}}
+    </li>
+  {{- end -}}
+  {{- range .context.Sections.ByWeight }}
     <li>
-      <details class="sidebar-group leveled level-{{ $l }}"{{ if not $collapsed }} open{{ end }}>
-        <summary>{{ if $l }}Stufe {{ $l }}{{ else }}Weitere Seiten{{ end }}</summary>
+      <details class="sidebar-group cat cat-{{ partial "category.html" . }}"{{ if not $collapsed }} open{{ end }}>
+        <summary>{{ .Title }}</summary>
         <ul class="hx:flex hx:flex-col hx:gap-1">
-        {{- range $pages -}}
-          {{- if eq (int (.Params.level | default 0)) $l }}
+        {{- range .RegularPages.ByWeight }}
           <li class="hx:flex hx:flex-col">
             {{- template "sidebar-item-link" dict "active" (eq $pageURL .RelPermalink) "open" false "title" .LinkTitle "link" .RelPermalink -}}
           </li>
-          {{- end -}}
         {{- end }}
         </ul>
       </details>

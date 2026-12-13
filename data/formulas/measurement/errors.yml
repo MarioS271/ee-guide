@@ -1,0 +1,29 @@
+title: Messfehler
+order: 1
+
+variables:
+  E: { tex: 'E', name: 'absolute Messabweichung', unit: none }
+  Xa: { tex: 'X_a', name: 'angezeigter Wert', unit: none }
+  Xw: { tex: 'X_w', name: 'wahrer Wert', unit: none }
+  e: { tex: 'e', name: 'relative Messabweichung', unit: percent }
+  Fm: { tex: 'F_{max}', name: 'Fehlergrenze', unit: none }
+  p: { tex: 'p', name: 'Anteil vom Messwert', unit: percent }
+  d: { tex: 'd', name: 'Anzahl Digits', unit: none }
+  A: { tex: 'A', name: 'Auflösung', unit: none }
+
+formulas:
+  - id: absolute-error
+    name: 'Absolute Messabweichung'
+    formula: '«E» = «Xa» - «Xw»'
+    description: 'Hat die Einheit der Messgröße.'
+    related: measurement-technology/measurement-errors
+  - id: relative-error
+    name: 'Relative Messabweichung'
+    formula: '«e» = \frac{«E»}{«Xw»} \cdot 100\,\%'
+    description: 'Abweichung bezogen auf den wahren Wert.'
+    related: measurement-technology/measurement-errors
+  - id: error-limit
+    name: 'Fehlergrenze eines Digitalmultimeters'
+    formula: '«Fm» = \pm(«p» \cdot «Xa» + «d» \cdot «A»)'
+    description: 'Aus der Angabe ±(p % + d Digits) im Datenblatt.'
+    related: measurement-technology/measurement-errors

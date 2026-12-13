@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 240" role="img" aria-label="Belasteter Spannungsteiler mit Lastwiderstand parallel zu R2" fill="none" stroke="currentColor" stroke-width="2" font-family="serif" font-size="18">
+<path d="M70 30H180V50M180 110V140M180 200V220H70V30M180 125H290V140M290 200V220H180"/>
+<circle cx="70" cy="125" r="24"/>
+<rect x="167" y="50" width="26" height="60"/>
+<rect x="167" y="140" width="26" height="60"/>
+<rect x="277" y="140" width="26" height="60"/>
+<circle cx="180" cy="125" r="4" fill="currentColor"/>
+<circle cx="180" cy="220" r="4" fill="currentColor"/>
+<g class="voltage">
+<path d="M30 95V155"/>
+<text x="6" y="130" fill="currentColor" stroke="none" font-style="italic">U<tspan font-size="13" dy="4">q</tspan></text>
+<path class="head" d="M30.0 157.0L24.5 145.0L35.5 145.0Z"/></g>
+<g class="voltage">
+<path d="M215 140V200"/>
+<text x="223" y="175" fill="currentColor" stroke="none" font-style="italic">U<tspan font-size="13" dy="4">2</tspan></text>
+<path class="head" d="M215.0 202.0L209.5 190.0L220.5 190.0Z"/></g>
+<text x="138" y="86" fill="currentColor" stroke="none" font-style="italic">R<tspan font-size="13" dy="4">1</tspan></text>
+<text x="138" y="176" fill="currentColor" stroke="none" font-style="italic">R<tspan font-size="13" dy="4">2</tspan></text>
+<text x="310" y="176" fill="currentColor" stroke="none" font-style="italic">R<tspan font-size="13" dy="4">L</tspan></text>
+</svg>

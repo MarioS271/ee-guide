@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 400 145"
+   role="img"
+   aria-label="Ein Router verbindet zwei Netzwerke"
+   fill="none"
+   stroke="currentColor"
+   stroke-width="2"
+   font-family="serif"
+   font-size="18"
+   version="1.1"
+   id="svg10"
+   sodipodi:docname="router-networks.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs10" />
+  <sodipodi:namedview
+     id="namedview10"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.8284271"
+     inkscape:cx="204.88419"
+     inkscape:cy="74.776542"
+     inkscape:window-width="1920"
+     inkscape:window-height="1002"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg10" />
+  <circle
+     cx="200"
+     cy="60"
+     r="22"
+     id="circle1" />
+  <path
+     d="M189 49L211 71M211 49L189 71"
+     id="path2" />
+  <text
+     x="200"
+     y="30"
+     text-anchor="middle"
+     font-size="15"
+     fill="currentColor"
+     stroke="none"
+     id="text2">Router</text>
+  <rect
+     x="37.504311"
+     y="92.398605"
+     width="36"
+     height="32"
+     id="rect2" />
+  <text
+     x="55.504311"
+     y="114.39861"
+     text-anchor="middle"
+     font-size="17px"
+     fill="currentColor"
+     stroke="none"
+     id="text3">A</text>
+  <circle
+     cx="54.885593"
+     cy="59.734837"
+     r="3.5"
+     fill="currentColor"
+     id="circle3" />
+  <rect
+     x="85.129944"
+     y="92.575378"
+     width="36"
+     height="32"
+     id="rect3" />
+  <text
+     x="103.12994"
+     y="114.57538"
+     text-anchor="middle"
+     font-size="17px"
+     fill="currentColor"
+     stroke="none"
+     id="text4">B</text>
+  <circle
+     cx="102.688"
+     cy="59.646446"
+     r="3.5"
+     fill="currentColor"
+     id="circle4" />
+  <text
+     x="88.863068"
+     y="47.020817"
+     text-anchor="middle"
+     font-size="15px"
+     fill="currentColor"
+     stroke="none"
+     id="text7">Netz 11.0.0.0</text>
+  <text
+     x="311.31372"
+     y="49.495689"
+     text-anchor="middle"
+     font-size="15px"
+     fill="currentColor"
+     stroke="none"
+     id="text8">Netz 12.0.0.0</text>
+  <text
+     x="151.82321"
+     y="76.939339"
+     text-anchor="middle"
+     font-size="12px"
+     fill="currentColor"
+     stroke="none"
+     id="text9">11.0.0.1</text>
+  <text
+     x="250"
+     y="78"
+     text-anchor="middle"
+     font-size="12"
+     fill="currentColor"
+     stroke="none"
+     id="text10">12.0.0.1</text>
+  <path
+     style="fill:#000000;stroke-width:1.97601"
+     d="M 30.003869,60.013629 177.09758,59.90989"
+     id="path11" />
+  <path
+     style="fill:#000000"
+     d="m 54.6875,59.9375 0.1875,32.25"
+     id="path12" />
+  <path
+     style="fill:#000000"
+     d="m 102.625,60.625 0.1875,32.25"
+     id="path12-6" />
+  <rect
+     x="-362.35144"
+     y="93.282486"
+     width="36"
+     height="32"
+     id="rect12"
+     transform="scale(-1,1)" />
+  <text
+     x="297.7551"
+     y="115.28249"
+     text-anchor="middle"
+     font-size="17px"
+     fill="currentColor"
+     stroke="none"
+     id="text12">C</text>
+  <circle
+     cx="-344.97015"
+     cy="60.618721"
+     r="3.5"
+     fill="currentColor"
+     id="circle12"
+     transform="scale(-1,1)" />
+  <rect
+     x="-314.7258"
+     y="93.459259"
+     width="36"
+     height="32"
+     id="rect13"
+     transform="scale(-1,1)" />
+  <text
+     x="345.38074"
+     y="115.45927"
+     text-anchor="middle"
+     font-size="17px"
+     fill="currentColor"
+     stroke="none"
+     id="text13">D</text>
+  <circle
+     cx="-297.16776"
+     cy="60.530327"
+     r="3.5"
+     fill="currentColor"
+     id="circle13"
+     transform="scale(-1,1)" />
+  <path
+     style="fill:#000000;stroke-width:1.97601"
+     d="M 369.85188,60.897513 222.75817,60.793774"
+     id="path13" />
+  <path
+     style="fill:#000000"
+     d="m 345.16825,60.821384 -0.1875,32.250004"
+     id="path14" />
+  <path
+     style="fill:#000000"
+     d="m 297.23075,61.508884 -0.1875,32.250004"
+     id="path15" />
+</svg>

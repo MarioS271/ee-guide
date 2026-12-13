@@ -1,6 +1,6 @@
 {{- /* Finds a page by "section/name", e.g. "electronics-theory/ohms-law" for
-       content/electronics-theory/level-1/04_ohms-law.md. Level folder and number prefix are not part of
-       the name, so links keep working when pages are renumbered or change their level. */ -}}
+       content/electronics-theory/01_basics/04_ohms-law.md. Category folder and number prefix are not part of
+       the name, so links keep working when pages are renumbered or change their category. */ -}}
 {{- $section := index (split . "/") 0 -}}
 {{- $name := index (split . "/") 1 -}}
 {{- $found := false -}}

@@ -1,0 +1,23 @@
+title: IPv4
+order: 1
+
+variables:
+  H: { tex: 'H', name: 'nutzbare Hostadressen', unit: none }
+  n: { tex: 'n', name: 'Präfixlänge', unit: bit }
+
+formulas:
+  - id: host-count
+    name: 'Anzahl der Hosts'
+    formula: '«H» = 2^{32 - «n»} - 2'
+    description: 'Netz- und Broadcastadresse sind nicht nutzbar.'
+    related: network-technology/ip-addresses
+  - id: network-address
+    name: 'Netzadresse'
+    formula: '\mathrm{NA} = \mathrm{IP} \land \mathrm{SNM}'
+    description: 'Bitweises UND aus IP-Adresse und Subnetzmaske.'
+    related: network-technology/ip-addresses
+  - id: broadcast-address
+    name: 'Broadcastadresse'
+    formula: '\mathrm{BC} = \mathrm{NA} \lor \overline{\mathrm{SNM}}'
+    description: 'Bitweises ODER aus Netzadresse und invertierter Maske.'
+    related: network-technology/ip-addresses

@@ -1,0 +1,41 @@
+title: MOSFET und Wärme
+order: 5
+
+variables:
+  P: { tex: 'P', name: 'Verlustleistung', unit: watt }
+  RDS: { tex: 'R_{DS(on)}', name: 'Einschaltwiderstand', unit: ohm }
+  ID: { tex: 'I_D', name: 'Drainstrom', unit: ampere }
+  t1: { tex: '\Delta t_1', name: 'Zeit bis zur Schwellspannung', unit: second }
+  t2: { tex: '\Delta t_2', name: 'Dauer des Miller-Plateaus', unit: second }
+  CGS: { tex: 'C_{GS}', name: 'Gate-Source-Kapazität', unit: farad }
+  CGD: { tex: 'C_{GD}', name: 'Gate-Drain-Kapazität', unit: farad }
+  UTH: { tex: 'U_{TH}', name: 'Schwellspannung', unit: volt }
+  VCC: { tex: 'V_{CC}', name: 'Versorgungsspannung', unit: volt }
+  IG: { tex: 'I_G', name: 'Gatestrom', unit: ampere }
+  dT: { tex: '\Delta T', name: 'Temperaturunterschied', unit: kelvin }
+  Rth: { tex: 'R_{th}', name: 'Wärmewiderstand', unit: kelvin_per_watt }
+
+formulas:
+  - id: mosfet-conduction-loss
+    name: 'Leitverluste'
+    formula: '«P» = «RDS» \cdot «ID»^2'
+    description: 'Verlustleistung des eingeschalteten MOSFETs.'
+    related: electronics-theory/mosfet
+  - id: thermal-resistance
+    name: 'Erwärmung'
+    formula: '«dT» = «P» \cdot «Rth»'
+    description: 'Wärmewiderstände in Serie addieren sich.'
+    rearrangements:
+      - tex: '«P» = \frac{«dT»}{«Rth»}'
+        text: 'Zulässige Verlustleistung'
+    related: electronics-theory/mosfet
+  - id: mosfet-delay
+    name: 'Laden bis zur Schwellspannung'
+    formula: '«t1» = \frac{(«CGS» + «CGD») \cdot «UTH»}{«IG»}'
+    description: 'Näherung mit konstantem Gatestrom.'
+    related: electronics-theory/mosfet-switching
+  - id: mosfet-miller
+    name: 'Miller-Plateau'
+    formula: '«t2» = \frac{«CGD» \cdot «VCC»}{«IG»}'
+    description: 'Während dieser Zeit fällt die Drain-Source-Spannung.'
+    related: electronics-theory/mosfet-switching

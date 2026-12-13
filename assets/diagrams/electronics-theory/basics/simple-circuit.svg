@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 210" role="img" aria-label="Stromkreis aus Spannungsquelle und Widerstand" fill="none" stroke="currentColor" stroke-width="2" font-family="serif" font-size="18">
+<path d="M70 30H200V75M200 135V180H70V30"/>
+<circle cx="70" cy="105" r="24"/>
+<rect x="187" y="75" width="26" height="60"/>
+<g class="voltage">
+<path d="M30 75V135"/>
+<text x="6" y="110" fill="currentColor" stroke="none" font-style="italic">U<tspan font-size="13" dy="4">q</tspan></text>
+<path class="head" d="M30.0 137.0L24.5 125.0L35.5 125.0Z"/></g>
+<g class="voltage">
+<path d="M235 75V135"/>
+<text x="245" y="110" fill="currentColor" stroke="none" font-style="italic">U</text>
+<path class="head" d="M235.0 137.0L229.5 125.0L240.5 125.0Z"/></g>
+<text x="162" y="110" fill="currentColor" stroke="none" font-style="italic">R</text>
+<g class="current">
+
+<text x="105" y="20" fill="currentColor" stroke="none" font-style="italic">I</text>
+<path class="head" d="M117.0 30.0L105.0 35.5L105.0 24.5Z"/></g>
+</svg>

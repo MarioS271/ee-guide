@@ -1,0 +1,40 @@
+title: Operationsverstärker
+order: 2
+
+variables:
+  Ua: { tex: 'U_a', name: 'Ausgangsspannung', unit: volt }
+  Ue: { tex: 'U_e', name: 'Eingangsspannung', unit: volt }
+  VD: { tex: 'V_D', name: 'Verstärkungsfaktor des OPV', unit: none }
+  Up: { tex: 'U_+', name: 'nichtinvertierender Eingang', unit: volt }
+  Um: { tex: 'U_-', name: 'invertierender Eingang', unit: volt }
+  V: { tex: 'V_U', name: 'Verstärkung', unit: none }
+  R1: { tex: 'R_1', name: 'Widerstand 1', unit: ohm }
+  RN: { tex: 'R_N', name: 'Rückkopplungswiderstand', unit: ohm }
+
+formulas:
+  - id: opamp-open
+    name: 'Verstärkung ohne Rückführung'
+    formula: '«Ua» = «VD» \cdot («Up» - «Um»)'
+    description: 'Der Unterschied der Eingänge wird mit dem Verstärkungsfaktor multipliziert. Höher als die Versorgung geht der Ausgang nicht.'
+    related: electronics-theory/operational-amplifier
+  - id: opamp-noninverting
+    name: 'Nichtinvertierender Verstärker'
+    formula: '«V» = 1 + \frac{«RN»}{«R1»}'
+    description: 'Ausgang in Phase mit dem Eingang.'
+    rearrangements:
+      - tex: '«RN» = («V» - 1) \cdot «R1»'
+        text: 'Rückkopplungswiderstand'
+    related: electronics-theory/operational-amplifier
+  - id: opamp-inverting
+    name: 'Invertierender Verstärker'
+    formula: '«V» = -\frac{«RN»}{«R1»}'
+    description: 'Ausgang ist umgedreht.'
+    rearrangements:
+      - tex: '«RN» = -«V» \cdot «R1»'
+        text: 'Rückkopplungswiderstand'
+    related: electronics-theory/operational-amplifier
+  - id: opamp-feedback
+    name: 'Verstärkung mit Gegenkopplung'
+    formula: 'A = \frac{«VD»}{1 + k \cdot «VD»}'
+    description: 'k ist der zurückgeführte Anteil der Ausgangsspannung. Ist k mal V_D viel größer als 1, gilt A ≈ 1/k.'
+    related: electronics-theory/negative-feedback

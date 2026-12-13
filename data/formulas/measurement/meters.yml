@@ -1,0 +1,31 @@
+title: Widerstand und Leistung messen
+order: 2
+
+variables:
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  U: { tex: 'U', name: 'gemessene Spannung', unit: volt }
+  I: { tex: 'I', name: 'gemessener Strom', unit: ampere }
+  RV: { tex: 'R_V', name: 'Innenwiderstand Voltmeter', unit: ohm }
+  RA: { tex: 'R_A', name: 'Innenwiderstand Amperemeter', unit: ohm }
+  Rx: { tex: 'R_x', name: 'gesuchter Widerstand', unit: ohm }
+  RN: { tex: 'R_N', name: 'bekannter Widerstand', unit: ohm }
+  R1: { tex: 'R_1', name: 'Widerstand 1', unit: ohm }
+  R2: { tex: 'R_2', name: 'Widerstand 2', unit: ohm }
+
+formulas:
+  - id: voltage-accurate
+    name: 'Spannungsrichtige Messung'
+    formula: '«R» = \frac{«U»}{«I» - \frac{«U»}{«RV»}}'
+    description: 'Zieht den Strom durch das Voltmeter ab. Für kleine Widerstände.'
+    related: measurement-technology/resistance-measurement
+  - id: current-accurate
+    name: 'Stromrichtige Messung'
+    formula: '«R» = \frac{«U»}{«I»} - «RA»'
+    description: 'Zieht den Innenwiderstand des Amperemeters ab. Für große Widerstände.'
+    related: measurement-technology/resistance-measurement
+  - id: wheatstone
+    name: 'Abgeglichene Wheatstone-Brücke'
+    formula: '«Rx» = «RN» \cdot \frac{«R2»}{«R1»}'
+    description: 'Gilt, wenn die Brückenspannung null ist.'
+    related: measurement-technology/wheatstone-bridge
+    keywords: Messbrücke

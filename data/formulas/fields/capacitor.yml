@@ -1,0 +1,88 @@
+title: Kondensator
+order: 2
+
+variables:
+  Q: { tex: 'Q', name: 'Ladung', unit: coulomb }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  W: { tex: 'W', name: 'Energie', unit: joule }
+  A: { tex: 'A', name: 'Plattenfläche', unit: square_meter }
+  d: { tex: 'd', name: 'Plattenabstand', unit: meter }
+  eps0: { tex: '\varepsilon_0', name: 'elektrische Feldkonstante', unit: farad_per_meter }
+  epsr: { tex: '\varepsilon_r', name: 'Permittivitätszahl', unit: none }
+  tau: { tex: '\tau', name: 'Zeitkonstante', unit: second }
+  t: { tex: 't', name: 'Zeit', unit: second }
+  uc: { tex: 'u_C', name: 'Kondensatorspannung', unit: volt }
+  C_total: { tex: 'C_{ges}', name: 'Ersatzkapazität', unit: farad }
+  C_k: { tex: 'C_k', name: 'jede einzelne Kapazität', unit: farad }
+  dU: { tex: '\Delta U', name: 'Spannungsänderung', unit: volt }
+  dt: { tex: '\Delta t', name: 'Zeitspanne', unit: second }
+
+formulas:
+  - id: capacitor-charge
+    name: 'Ladung eines Kondensators'
+    formula: '«Q» = «C» \cdot «U»'
+    description: 'Gespeicherte Ladung bei der Spannung U.'
+    rearrangements:
+      - tex: '«C» = \frac{«Q»}{«U»}'
+        text: 'Kapazität'
+      - tex: '«U» = \frac{«Q»}{«C»}'
+        text: 'Spannung'
+    related: electronics-theory/capacitor
+  - id: plate-capacitance
+    name: 'Kapazität des Plattenkondensators'
+    formula: '«C» = \frac{«eps0» \cdot «epsr» \cdot «A»}{«d»}'
+    description: 'Kapazität aus Fläche, Abstand und Dielektrikum. ε₀ ≈ 8,854 · 10⁻¹² F/m.'
+    related: electronics-theory/capacitor
+  - id: capacitor-current
+    name: 'Strom am Kondensator'
+    formula: '«I» = «C» \cdot \frac{«dU»}{«dt»}'
+    description: 'Strom fließt nur, wenn sich die Spannung ändert.'
+    related: electronics-theory/capacitor
+  - id: capacitor-energy
+    name: 'Energie im Kondensator'
+    formula: '«W» = \frac{«C» \cdot «U»^2}{2}'
+    description: 'Im elektrischen Feld gespeicherte Energie.'
+    rearrangements:
+      - tex: '«W» = \frac{«Q» \cdot «U»}{2}'
+        text: 'aus Ladung und Spannung'
+      - tex: '«W» = \frac{«Q»^2}{2 «C»}'
+        text: 'aus Ladung und Kapazität'
+    related: electronics-theory/capacitor
+  - id: time-constant
+    name: 'Zeitkonstante'
+    formula: '«tau» = «R» \cdot «C»'
+    description: 'Nach 1 τ sind 63 % der Ladung erreicht, nach 5 τ gilt der Kondensator als voll.'
+    rearrangements:
+      - tex: '«R» = \frac{«tau»}{«C»}'
+        text: 'Widerstand'
+      - tex: '«C» = \frac{«tau»}{«R»}'
+        text: 'Kapazität'
+    related: electronics-theory/capacitor
+  - id: charging-curve
+    name: 'Laden eines Kondensators'
+    formula: '«uc» = «U» \cdot \left(1 - e^{-\frac{«t»}{«tau»}}\right)'
+    description: 'Spannung beim Laden über einen Widerstand.'
+    rearrangements:
+      - tex: '«t» = -«tau» \cdot \ln\left(1 - \frac{«uc»}{«U»}\right)'
+        text: 'Zeit bis zu einer Spannung'
+    related: electronics-theory/capacitor
+  - id: discharging-curve
+    name: 'Entladen eines Kondensators'
+    formula: '«uc» = «U» \cdot e^{-\frac{«t»}{«tau»}}'
+    description: 'Spannung beim Entladen über einen Widerstand.'
+    related: electronics-theory/capacitor
+  - id: parallel-capacitance
+    name: 'Kondensatoren parallel'
+    formula: '«C_total» = \sum_{k=1}^{n} «C_k»'
+    expanded: 'C_{ges} = C_1 + C_2 + \dots + C_n'
+    description: 'Parallel addieren sich die Kapazitäten.'
+    related: electronics-theory/capacitor
+  - id: series-capacitance
+    name: 'Kondensatoren in Serie'
+    formula: '\frac{1}{«C_total»} = \sum_{k=1}^{n} \frac{1}{«C_k»}'
+    expanded: '\frac{1}{C_{ges}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n}'
+    description: 'In Serie tragen alle dieselbe Ladung, die Kehrwerte addieren sich.'
+    related: electronics-theory/capacitor

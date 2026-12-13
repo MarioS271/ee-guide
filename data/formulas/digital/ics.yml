@@ -1,0 +1,31 @@
+title: ICs
+order: 3
+
+variables:
+  SH: { tex: 'S_H', name: 'Störabstand High', unit: volt }
+  SL: { tex: 'S_L', name: 'Störabstand Low', unit: volt }
+  VOH: { tex: 'V_{OH,min}', name: 'kleinste Ausgangsspannung High', unit: volt }
+  VIH: { tex: 'V_{IH,min}', name: 'kleinste erkannte Eingangsspannung High', unit: volt }
+  VIL: { tex: 'V_{IL,max}', name: 'größte erkannte Eingangsspannung Low', unit: volt }
+  VOL: { tex: 'V_{OL,max}', name: 'größte Ausgangsspannung Low', unit: volt }
+  P: { tex: 'P', name: 'Verlustleistung', unit: watt }
+  C: { tex: 'C', name: 'umgeladene Kapazität', unit: farad }
+  VDD: { tex: 'V_{DD}', name: 'Versorgungsspannung', unit: volt }
+  f: { tex: 'f', name: 'Schaltfrequenz', unit: hertz }
+
+formulas:
+  - id: noise-margin-high
+    name: 'Störabstand High'
+    formula: '«SH» = «VOH» - «VIH»'
+    description: 'So viel Störung verträgt eine 1.'
+    related: digital-technology/ic-characteristics
+  - id: noise-margin-low
+    name: 'Störabstand Low'
+    formula: '«SL» = «VIL» - «VOL»'
+    description: 'So viel Störung verträgt eine 0.'
+    related: digital-technology/ic-characteristics
+  - id: cmos-dynamic-power
+    name: 'Dynamische Verlustleistung (CMOS)'
+    formula: '«P» = «C» \cdot «VDD»^2 \cdot «f»'
+    description: 'Steigt linear mit der Frequenz.'
+    related: digital-technology/ic-families

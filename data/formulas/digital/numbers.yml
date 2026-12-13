@@ -1,0 +1,22 @@
+title: Zahlensysteme
+order: 1
+
+variables:
+  x: { tex: 'x', name: 'Wert der Zahl', unit: none }
+  B: { tex: 'B', name: 'Basis', unit: none }
+  bi: { tex: 'z_i', name: 'Ziffer an der Stelle i', unit: none }
+  n: { tex: 'n', name: 'Stellenzahl', unit: none }
+  N: { tex: 'N', name: 'Anzahl der Werte', unit: none }
+
+formulas:
+  - id: positional-value
+    name: 'Stellenwertsystem'
+    formula: '«x» = \sum_{i=0}^{n-1} «bi» \cdot «B»^i'
+    expanded: 'x = z_{n-1} \cdot B^{n-1} + \dots + z_1 \cdot B^1 + z_0 \cdot B^0'
+    description: 'Jede Ziffer zählt mit der Potenz der Basis.'
+    related: digital-technology/number-systems
+  - id: value-count
+    name: 'Anzahl darstellbarer Werte'
+    formula: '«N» = «B»^{«n»}'
+    description: 'Mit n Stellen zur Basis B. Bei n Bit sind es 2ⁿ Kombinationen.'
+    related: digital-technology/number-systems

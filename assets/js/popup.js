@@ -4,6 +4,12 @@
   const formulas = JSON.parse(document.getElementById("formula-data").textContent);
   const placeholder = /«(\w+)»/g;
   let currentVariables;
+  // Constants behave like variables and show their value instead of a unit. They are written directly
+  // in the formulas: \pi, and e as the base of a power.
+  const constants = [
+    { key: "const_pi", tex: "\\pi", symbol: "3,14159", pattern: /\\pi(?![a-zA-Z])/g },
+    { key: "const_e", tex: "e", symbol: "2,71828", pattern: /(?<![a-zA-Z\\])e(?=\^)/g },
+  ];
   // Pending "show the variable again" timers of tapped units
   const timers = new Map();
   const tapDuration = 3000;
@@ -15,9 +21,18 @@
     return el;
   }
 
-  // Every variable gets a data-var attribute so that its unit can be shown on hover.
-  function render(target, tex, displayMode) {
-    const marked = tex.replace(placeholder, (_, key) => `\\htmlData{var=${key}}{${currentVariables[key].tex}}`);
+  // Every variable and constant gets a data-var attribute so that its unit or value can be shown on hover.
+  function render(target, source, displayMode) {
+    const tex = constants.reduce((result, c) => result.replace(c.pattern, `«${c.key}»`), source);
+    const marked = tex.replace(placeholder, (match, key, offset) => {
+      const variable = currentVariables[key].tex;
+      const wrapped = `\\htmlData{var=${key}}{${variable}}`;
+      // KaTeX places an exponent or index of a wrapped variable by the height of the box, so it would
+      // sit higher on a tall letter than on a small one. \smash hides that height, \vphantom gives it
+      // back to the line.
+      const scripted = /^\s*[\^_]/.test(tex.slice(offset + match.length));
+      return scripted ? `\\vphantom{${variable}}\\smash{${wrapped}}` : wrapped;
+    });
     katex.render(marked, target, { displayMode, trust: true, strict: false, throwOnError: false });
   }
 
@@ -26,10 +41,12 @@
   function glyphRect(el) {
     const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
-    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity, fontSize;
     while (texts.nextNode()) {
       const node = texts.currentNode;
       if (!node.data.replace(/[\s​]/g, "")) continue;
+      // The first character is the base of the variable, an index after it is smaller.
+      fontSize ??= getComputedStyle(node.parentElement).fontSize;
       range.selectNodeContents(node);
       const box = range.getBoundingClientRect();
       left = Math.min(left, box.left);
@@ -37,7 +54,7 @@
       right = Math.max(right, box.right);
       bottom = Math.max(bottom, box.bottom);
     }
-    return { left, top, width: right - left, height: bottom - top };
+    return { left, top, width: right - left, height: bottom - top, fontSize };
   }
 
   function showUnit(el, unit, width) {
@@ -125,8 +142,8 @@
         const unit = create("span", "unit", currentVariables[el.dataset.var].symbol);
         unit.style.left = `${glyphs.left + glyphs.width / 2 - box.left}px`;
         unit.style.top = `${glyphs.top + glyphs.height / 2 - box.top}px`;
-        // As large as the formula itself, also in subscripts and fractions.
-        unit.style.fontSize = getComputedStyle(view.querySelector(".katex")).fontSize;
+        // As large as the character it replaces, so that it stays small in exponents and fractions.
+        unit.style.fontSize = glyphs.fontSize;
         el.append(unit);
 
         const hit = create("span", "hit");
@@ -166,7 +183,7 @@
 
   function open(id) {
     const formula = formulas[id];
-    currentVariables = Object.fromEntries(formula.variables.map((v) => [v.key, v]));
+    currentVariables = Object.fromEntries([...constants, ...formula.variables].map((v) => [v.key, v]));
     popup.querySelector("h2").textContent = formula.name;
     popup.querySelector(".description").textContent = formula.description;
     render(popup.querySelector(".large"), formula.formula, true);
@@ -185,8 +202,11 @@
       })
     );
 
-    popup.querySelector(".rearrangements").replaceChildren(
-      ...formula.rearrangements.map((r) => {
+    const rearrangements = formula.rearrangements || [];
+    const list = popup.querySelector(".rearrangements");
+    list.hidden = list.previousElementSibling.hidden = !rearrangements.length;
+    list.replaceChildren(
+      ...rearrangements.map((r) => {
         const item = create("li");
         const view = create("span", "formula-view");
         render(view, `\\displaystyle ${r.tex}`, false);
@@ -203,7 +223,7 @@
       const link = related.querySelector("a");
       link.href = formula.related.url;
       link.textContent = formula.related.title;
-      link.className = formula.related.level ? `leveled level-${formula.related.level}` : "";
+      link.className = formula.related.category ? `cat cat-${formula.related.category}` : "";
     }
 
     popup.showModal();

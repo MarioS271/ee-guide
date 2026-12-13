@@ -1,0 +1,53 @@
+title: Resonanz
+order: 5
+
+variables:
+  f0: { tex: 'f_0', name: 'Resonanzfrequenz', unit: hertz }
+  w0: { tex: '\omega_0', name: 'Resonanzkreisfrequenz', unit: per_second }
+  L: { tex: 'L', name: 'Induktivität', unit: henry }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  Q: { tex: 'Q', name: 'Güte', unit: none }
+  B: { tex: 'B', name: 'Bandbreite', unit: hertz }
+
+formulas:
+  - id: resonance-frequency
+    name: 'Thomsonsche Schwingungsformel'
+    formula: '«f0» = \frac{1}{2 \pi \sqrt{«L» «C»}}'
+    description: 'Frequenz, bei der sich die Blindanteile aufheben.'
+    rearrangements:
+      - tex: '«C» = \frac{1}{4 \pi^2 «f0»^2 «L»}'
+        text: 'Kapazität'
+      - tex: '«L» = \frac{1}{4 \pi^2 «f0»^2 «C»}'
+        text: 'Induktivität'
+    related: electronics-theory/resonance
+    keywords: Resonanz
+  - id: resonance-angular
+    name: 'Resonanzkreisfrequenz'
+    formula: '«w0» = \frac{1}{\sqrt{«L» «C»}}'
+    description: 'Resonanz als Kreisfrequenz.'
+    related: electronics-theory/resonance
+  - id: q-series
+    name: 'Güte des Reihenschwingkreises'
+    formula: '«Q» = \frac{1}{«R»} \sqrt{\frac{«L»}{«C»}}'
+    description: 'Verhältnis von Blind- zu Wirkanteil.'
+    rearrangements:
+      - tex: '«Q» = \frac{«w0» «L»}{«R»}'
+        text: 'mit der Resonanzkreisfrequenz'
+    related: electronics-theory/resonance
+  - id: q-parallel
+    name: 'Güte des Parallelschwingkreises'
+    formula: '«Q» = «R» \sqrt{\frac{«C»}{«L»}}'
+    description: 'Verhältnis von Blind- zu Wirkanteil.'
+    rearrangements:
+      - tex: '«Q» = \frac{«R»}{«w0» «L»}'
+        text: 'mit der Resonanzkreisfrequenz'
+    related: electronics-theory/resonance
+  - id: bandwidth
+    name: 'Bandbreite'
+    formula: '«B» = \frac{«f0»}{«Q»}'
+    description: 'Abstand der beiden −3-dB-Frequenzen.'
+    rearrangements:
+      - tex: '«Q» = \frac{«f0»}{«B»}'
+        text: 'Güte'
+    related: electronics-theory/resonance

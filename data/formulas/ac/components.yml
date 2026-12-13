@@ -1,0 +1,28 @@
+title: Reale Bauteile
+order: 7
+
+variables:
+  tan: { tex: '\tan\delta', name: 'Verlustfaktor', unit: none }
+  ESR: { tex: 'ESR', name: 'Ersatzserienwiderstand', unit: ohm }
+  w: { tex: '\omega', name: 'Kreisfrequenz', unit: per_second }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  Q: { tex: 'Q', name: 'Güte', unit: none }
+  L: { tex: 'L', name: 'Induktivität', unit: henry }
+  RS: { tex: 'R_S', name: 'Wicklungswiderstand', unit: ohm }
+
+formulas:
+  - id: loss-factor
+    name: 'Verlustfaktor des Kondensators'
+    formula: '«tan» = «ESR» \cdot «w» \cdot «C»'
+    description: 'Maß für die Verluste eines realen Kondensators.'
+    related: electronics-theory/real-components
+  - id: capacitor-q
+    name: 'Güte des Kondensators'
+    formula: '«Q» = \frac{1}{«ESR» \cdot «w» \cdot «C»}'
+    description: 'Kehrwert des Verlustfaktors.'
+    related: electronics-theory/real-components
+  - id: coil-q
+    name: 'Güte der Spule'
+    formula: '«Q» = \frac{«w» «L»}{«RS»}'
+    description: 'Je größer, desto verlustärmer.'
+    related: electronics-theory/real-components

@@ -1,0 +1,49 @@
+title: Magnetfeld und Induktion
+order: 3
+
+variables:
+  H: { tex: 'H', name: 'magnetische Feldstärke', unit: ampere_per_meter }
+  N: { tex: 'N', name: 'Windungszahl', unit: none }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  l: { tex: 'l', name: 'Länge der Spule', unit: meter }
+  Phi: { tex: '\Phi', name: 'magnetischer Fluss', unit: weber }
+  mu0: { tex: '\mu_0', name: 'magnetische Feldkonstante', unit: henry_per_meter }
+  mur: { tex: '\mu_r', name: 'Permeabilitätszahl', unit: none }
+  A: { tex: 'A', name: 'Querschnitt', unit: square_meter }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  dPhi: { tex: '\Delta \Phi', name: 'Flussänderung', unit: weber }
+  dt: { tex: '\Delta t', name: 'Zeitspanne', unit: second }
+  L: { tex: 'L', name: 'Induktivität', unit: henry }
+  di: { tex: '\Delta i', name: 'Stromänderung', unit: ampere }
+  W: { tex: 'W', name: 'Energie', unit: joule }
+
+formulas:
+  - id: magnetic-field-strength
+    name: 'Feldstärke in der Spule'
+    formula: '«H» = \frac{«N» \cdot «I»}{«l»}'
+    description: 'Gilt für lange, dünne Spulen.'
+    rearrangements:
+      - tex: '«I» = \frac{«H» \cdot «l»}{«N»}'
+        text: 'Strom'
+    related: electronics-theory/magnetism-and-induction
+  - id: magnetic-flux
+    name: 'Magnetischer Fluss einer Spule'
+    formula: '«Phi» = «mu0» \cdot «mur» \cdot «N» \cdot «I» \cdot \frac{«A»}{«l»}'
+    description: 'Gesamtes Feld durch den Querschnitt. μ₀ = 4π · 10⁻⁷ H/m.'
+    related: electronics-theory/magnetism-and-induction
+  - id: induction-law
+    name: 'Induktionsgesetz'
+    formula: '«U» = -«N» \cdot \frac{«dPhi»}{«dt»}'
+    description: 'Eine Flussänderung erzeugt Spannung, die der Ursache entgegenwirkt.'
+    related: electronics-theory/magnetism-and-induction
+    keywords: Faraday Lenz
+  - id: self-induction
+    name: 'Spannung an der Spule'
+    formula: '«U» = «L» \cdot \frac{«di»}{«dt»}'
+    description: 'Spannung entsteht nur, wenn sich der Strom ändert.'
+    related: electronics-theory/magnetism-and-induction
+  - id: coil-energy
+    name: 'Energie in der Spule'
+    formula: '«W» = \frac{«L» \cdot «I»^2}{2}'
+    description: 'Im Magnetfeld gespeicherte Energie.'
+    related: electronics-theory/magnetism-and-induction

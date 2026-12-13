@@ -1,0 +1,10 @@
+{{- /* Inlines assets/diagrams/<path>.svg so that the lines follow the text colour (light/dark).
+       The path mirrors the content folders: section/category/name.
+       An optional second argument sets the maximum width, e.g. "36rem". */ -}}
+{{- $path := .Get 0 -}}
+{{- $width := .Get 1 -}}
+{{- with resources.Get (printf "diagrams/%s.svg" $path) -}}
+<figure class="diagram"{{ with $width }} style="--diagram-width: {{ . | safeCSS }}"{{ end }}>{{ .Content | safeHTML }}</figure>
+{{- else -}}
+{{- errorf "Diagram %q is missing in assets/diagrams/ (%s)" $path .Position -}}
+{{- end -}}

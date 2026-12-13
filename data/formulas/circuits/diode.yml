@@ -1,0 +1,16 @@
+title: Diode
+order: 1
+
+variables:
+  RV: { tex: 'R_V', name: 'Vorwiderstand', unit: ohm }
+  U: { tex: 'U', name: 'Versorgungsspannung', unit: volt }
+  UD: { tex: 'U_D', name: 'Spannung an der Diode', unit: volt }
+  ID: { tex: 'I_D', name: 'Diodenstrom', unit: ampere }
+
+formulas:
+  - id: series-resistor
+    name: 'Vorwiderstand'
+    formula: '«RV» = \frac{«U» - «UD»}{«ID»}'
+    description: 'Begrenzt den Strom durch Diode oder LED.'
+    related: electronics-theory/diode
+    keywords: LED

@@ -1,4 +1,0 @@
-{{- /* Knowledge level badge, from the front matter value "level". */ -}}
-{{- with .Params.level -}}
-<span class="level level-{{ . }}" title="{{ if eq . 1 }}Kein Vorwissen nötig{{ else }}Setzt das Wissen bis Stufe {{ sub . 1 }} voraus{{ end }}">Stufe {{ . }}</span>
-{{- end -}}

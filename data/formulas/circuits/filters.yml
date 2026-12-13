@@ -1,0 +1,46 @@
+title: Filter
+order: 3
+
+variables:
+  fg: { tex: 'f_g', name: 'Grenzfrequenz', unit: hertz }
+  R: { tex: 'R', name: 'Widerstand', unit: ohm }
+  C: { tex: 'C', name: 'Kapazität', unit: farad }
+  A: { tex: 'A', name: 'Verstärkungsmaß', unit: decibel }
+  Ua: { tex: 'U_a', name: 'Ausgangsspannung', unit: volt }
+  Ue: { tex: 'U_e', name: 'Eingangsspannung', unit: volt }
+  Pa: { tex: 'P_a', name: 'Ausgangsleistung', unit: watt }
+  Pe: { tex: 'P_e', name: 'Eingangsleistung', unit: watt }
+  H: { tex: '\underline{H}', name: 'Übertragungsfunktion', unit: none }
+  w: { tex: '\omega', name: 'Kreisfrequenz', unit: per_second }
+
+formulas:
+  - id: cutoff-frequency
+    name: 'Grenzfrequenz eines RC-Glieds'
+    formula: '«fg» = \frac{1}{2 \pi «R» «C»}'
+    description: 'Ausgangsspannung ist auf 70,7 % gefallen (−3 dB).'
+    rearrangements:
+      - tex: '«C» = \frac{1}{2 \pi «R» «fg»}'
+        text: 'Kondensator'
+      - tex: '«R» = \frac{1}{2 \pi «fg» «C»}'
+        text: 'Widerstand'
+    related: electronics-theory/filters
+  - id: lowpass-transfer
+    name: 'Übertragungsfunktion Tiefpass'
+    formula: '«H» = \frac{1}{1 + j «w» «R» «C»}'
+    description: 'Lässt tiefe Frequenzen durch.'
+    related: electronics-theory/filters
+  - id: highpass-transfer
+    name: 'Übertragungsfunktion Hochpass'
+    formula: '«H» = \frac{j «w» «R» «C»}{1 + j «w» «R» «C»}'
+    description: 'Lässt hohe Frequenzen durch.'
+    related: electronics-theory/filters
+  - id: decibel-voltage
+    name: 'Spannungsverhältnis in Dezibel'
+    formula: '«A» = 20 \cdot \log_{10}\frac{«Ua»}{«Ue»}'
+    description: 'Logarithmisches Maß für Spannungen.'
+    related: electronics-theory/decibel
+  - id: decibel-power
+    name: 'Leistungsverhältnis in Dezibel'
+    formula: '«A» = 10 \cdot \log_{10}\frac{«Pa»}{«Pe»}'
+    description: 'Logarithmisches Maß für Leistungen.'
+    related: electronics-theory/decibel

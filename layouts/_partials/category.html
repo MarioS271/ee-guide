@@ -1,0 +1,11 @@
+{{- /* Colour number of the category a page belongs to: the position of its folder below the section,
+       so every section uses the same sequence of colours. 0 for pages without a category. */ -}}
+{{- $category := . -}}
+{{- if not .IsSection }}{{ $category = .Parent }}{{ end -}}
+{{- $number := 0 -}}
+{{- if $category -}}
+  {{- range $i, $s := .FirstSection.Sections.ByWeight -}}
+    {{- if eq $s.RelPermalink $category.RelPermalink }}{{ $number = add $i 1 }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $number -}}

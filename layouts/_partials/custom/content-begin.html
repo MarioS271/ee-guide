@@ -1,1 +1,4 @@
-{{- if .Params.level }}<div class="page-level">{{ partial "level.html" . }}</div>{{ end -}}
+{{- /* Prerequisites above the text where there is no room for the right column */ -}}
+{{- if and .IsPage (in (slice "electronics-theory" "measurement-technology" "digital-technology" "network-technology") .Section) -}}
+<div class="requires requires-inline">{{ partial "requires.html" . }}</div>
+{{- end -}}

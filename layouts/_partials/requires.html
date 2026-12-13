@@ -1,0 +1,14 @@
+{{- /* What a theory page takes for granted: the pages in its front matter value "requires". */ -}}
+<p class="requires-title">Das solltest du schon kennen</p>
+{{- with .Params.requires }}
+<ul>
+  {{- range . }}
+  {{- $target := partial "theory-page.html" . }}
+  {{- if not $target }}{{ errorf "requires: there is no page %q (%s)" . $.File.Path }}{{ else }}
+  <li><a class="cat cat-{{ partial "category.html" $target }}" href="{{ $target.RelPermalink }}">{{ $target.LinkTitle }}</a></li>
+  {{- end }}
+  {{- end }}
+</ul>
+{{- else }}
+<p class="requires-none">Nichts, du kannst direkt loslegen.</p>
+{{- end }}

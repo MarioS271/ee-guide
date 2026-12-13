@@ -18,35 +18,51 @@ enableInlineShortcodes = false
     block = [['$$', '$$']]
     inline = [['\(', '\)'], ['$', '$']]
 
+# Category folders are numbered (01_basics); their address uses the slug from the category's _index.md
+[permalinks.page]
+  electronics-theory = '/:sections[0]/:sectionslugs[1:]/:slug/'
+  measurement-technology = '/:sections[0]/:sectionslugs[1:]/:slug/'
+  digital-technology = '/:sections[0]/:sectionslugs[1:]/:slug/'
+  network-technology = '/:sections[0]/:sectionslugs[1:]/:slug/'
+[permalinks.section]
+  electronics-theory = '/:sections[0]/:sectionslugs[1:]/'
+  measurement-technology = '/:sections[0]/:sectionslugs[1:]/'
+  digital-technology = '/:sections[0]/:sectionslugs[1:]/'
+  network-technology = '/:sections[0]/:sectionslugs[1:]/'
+
 [menu]
   [[menu.main]]
     name = 'Elektronik-Theorie'
     pageRef = '/electronics-theory'
     weight = 1
   [[menu.main]]
+    name = 'Messtechnik'
+    pageRef = '/measurement-technology'
+    weight = 2
+  [[menu.main]]
     name = 'Digitaltechnik'
     pageRef = '/digital-technology'
-    weight = 2
+    weight = 3
   [[menu.main]]
     name = 'Netzwerktechnik'
     pageRef = '/network-technology'
-    weight = 3
+    weight = 4
   [[menu.main]]
     name = 'Formelsammlung'
     pageRef = '/formulas'
-    weight = 4
+    weight = 5
   [[menu.main]]
     name = 'Bauteile'
     pageRef = '/components'
-    weight = 5
+    weight = 6
   [[menu.main]]
     name = 'Suche'
-    weight = 6
+    weight = 7
     [menu.main.params]
       type = 'search'
   [[menu.main]]
     name = 'Design'
-    weight = 7
+    weight = 8
     [menu.main.params]
       type = 'theme-toggle'
 

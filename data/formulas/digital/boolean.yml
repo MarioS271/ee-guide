@@ -1,0 +1,18 @@
+title: Schaltalgebra
+order: 2
+
+variables:
+  A: { tex: 'A', name: 'Eingang A', unit: none }
+  B: { tex: 'B', name: 'Eingang B', unit: none }
+
+formulas:
+  - id: de-morgan-and
+    name: 'De Morgan für UND'
+    formula: '\overline{«A» \cdot «B»} = \overline{«A»} + \overline{«B»}'
+    description: 'Ein NAND ist ein ODER mit verneinten Eingängen.'
+    related: digital-technology/boolean-algebra
+  - id: de-morgan-or
+    name: 'De Morgan für ODER'
+    formula: '\overline{«A» + «B»} = \overline{«A»} \cdot \overline{«B»}'
+    description: 'Ein NOR ist ein UND mit verneinten Eingängen.'
+    related: digital-technology/boolean-algebra

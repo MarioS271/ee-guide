@@ -1,5 +1,8 @@
-.circuit { display: flex; justify-content: center; margin: 1.5rem 0; }
-.circuit svg { width: 100%; max-width: 26rem; height: auto; }
+.diagram { display: flex; justify-content: center; margin: 1.5rem 0; }
+.diagram svg { width: 100%; max-width: var(--diagram-width, 26rem); height: auto; }
+/* Drawings with many parts get more room; on narrow screens they scroll instead of shrinking */
+.diagram:has(svg.wide) { display: block; overflow-x: auto; }
+.diagram svg.wide { display: block; margin-inline: auto; min-width: 34rem; max-width: var(--diagram-width, 42rem); }
 
 .formulas input {
   width: 100%; margin: 1rem 0; padding: .6rem .9rem; font-size: 1rem;
@@ -21,17 +24,17 @@
 .formulas td:nth-child(3) a { display: block; text-decoration: underline; }
 
 .home { text-align: center; }
-/* Three tiles above two, centred: six columns, each tile spans two. */
-.tiles { display: grid; grid-template-columns: repeat(6, 6rem); justify-content: center; gap: 2rem; margin: 3rem 0; }
+/* Four tiles above two, centred: eight columns, each tile spans two. */
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 6rem)); justify-content: center; gap: 2rem; margin: 3rem 0; }
 .tile {
   grid-column: span 2; aspect-ratio: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
   border: 1px solid rgb(128 128 128 / .35); border-radius: 1rem; padding: .25rem;
   font-size: 1.2rem; font-weight: 600; text-align: center; transition: border-color .15s, transform .15s;
 }
-.tile:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
-/* Two columns below 900px, one where two do not fit beside the page padding */
-@media (max-width: 899px) {
+.tile:nth-child(5):nth-last-child(2) { grid-column: 3 / span 2; }
+/* Two columns below 1100px, one where two do not fit beside the page padding */
+@media (max-width: 1099px) {
   .tiles { display: flex; flex-wrap: wrap; max-width: 30rem; margin-inline: auto; }
   .tiles .tile { width: 14rem; }
 }
@@ -111,46 +114,63 @@ html:has(#formula-popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /
 }
 
 /* Voltages are blue, currents are red. Labels follow the colour of their arrow. */
-.circuit .voltage { stroke: #2563eb; }
-.circuit .voltage text { fill: #2563eb; }
-.circuit .current { stroke: #dc2626; }
-.circuit .current text { fill: #dc2626; }
-.dark .circuit .voltage { stroke: #60a5fa; }
-.dark .circuit .voltage text { fill: #60a5fa; }
-.dark .circuit .current { stroke: #f87171; }
-.dark .circuit .current text { fill: #f87171; }
+.diagram .voltage { stroke: #2563eb; }
+.diagram .voltage text { fill: #2563eb; }
+.diagram .current { stroke: #dc2626; }
+.diagram .current text { fill: #dc2626; }
+.dark .diagram .voltage { stroke: #60a5fa; }
+.dark .diagram .voltage text { fill: #60a5fa; }
+.dark .diagram .current { stroke: #f87171; }
+.dark .diagram .current text { fill: #f87171; }
 
-/* Knowledge level colours: green, blue, violet, orange with rising level */
-.level, .leveled { --level: #ea580c; }
-.level-1 { --level: #16a34a; }
-.level-2 { --level: #2563eb; }
-.level-3 { --level: #9333ea; }
-.dark .level, .dark .leveled { --level: #fb923c; }
-.dark .level-1 { --level: #4ade80; }
-.dark .level-2 { --level: #60a5fa; }
-.dark .level-3 { --level: #c084fc; }
-/* The frame is drawn as a shadow: it can grow from 2px to 3px without shifting the content */
-/* Cards of a level: grey hairline with a coloured left edge. On hover the level colour sweeps from the
-   left around the whole card. */
-.card.leveled, .card.leveled:hover {
+/* Category colours, in the order of the background blobs: the n-th category of every section has the same */
+.cat-1 { --cat: #2563eb; }
+.dark .cat-1 { --cat: #60a5fa; }
+.cat-2 { --cat: #dc2626; }
+.dark .cat-2 { --cat: #f87171; }
+.cat-3 { --cat: #a16207; }
+.dark .cat-3 { --cat: #facc15; }
+.cat-4 { --cat: #16a34a; }
+.dark .cat-4 { --cat: #4ade80; }
+.cat-5 { --cat: #9333ea; }
+.dark .cat-5 { --cat: #c084fc; }
+.cat-6 { --cat: #c2410c; }
+.dark .cat-6 { --cat: #fb923c; }
+.cat-7 { --cat: #0e7490; }
+.dark .cat-7 { --cat: #22d3ee; }
+.cat-8 { --cat: #be185d; }
+.dark .cat-8 { --cat: #f472b6; }
+h2.category.cat { color: var(--cat); }
+/* Cards of a category: grey hairline with a coloured left edge and a faint tint. On hover the colour sweeps
+   from the left around the whole card. */
+.card.cat, .card.cat:hover {
   position: relative; border: 1px solid rgb(128 128 128 / .35);
-  border-left: 2px solid color-mix(in srgb, var(--level) 35%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--cat) 45%, transparent);
+  background-image: linear-gradient(color-mix(in srgb, var(--cat) 6%, transparent) 0 0);
 }
-.card.leveled::after {
-  content: ""; position: absolute; inset: -1px -1px -1px -2px; border: 2px solid var(--level); border-radius: inherit;
+.card.cat::after {
+  content: ""; position: absolute; inset: -1px -1px -1px -2px; border: 2px solid var(--cat); border-radius: inherit;
   pointer-events: none; clip-path: inset(0 100% 0 0); transition: clip-path .35s ease;
 }
-.card.leveled:is(:hover, :focus-visible)::after { clip-path: inset(0); }
-.level {
-  display: inline-block; padding: .1rem .6rem; border-radius: .3rem;
-  border: 1px solid var(--level); color: var(--level); font-size: .75rem; font-weight: 600;
-}
-.page-level { text-align: center; margin: .75rem 0 3rem; }
+.card.cat:is(:hover, :focus-visible)::after { clip-path: inset(0); }
 
-/* Collapsible level groups in the sidebar, chevron on the right */
+/* "Das solltest du schon kennen": right column on wide screens, above the text otherwise */
+.requires-title { font-weight: 700; font-size: .875rem; margin-bottom: .5rem; }
+.requires ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .35rem; }
+.requires li { margin: 0; }
+.requires a { display: block; padding-left: .6rem; border-left: 2px solid var(--cat, rgb(128 128 128 / .5)); font-size: .875rem; text-decoration: none; color: inherit; }
+.requires a:hover { color: var(--cat, inherit); }
+.requires-none { font-size: .875rem; opacity: .7; margin: 0; }
+.requires-side { align-self: flex-start; position: sticky; top: var(--hextra-navbar-height); padding-top: 1.5rem; }
+#content { padding-top: 1.5rem; }
+.requires-inline { border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; padding: .9rem 1rem; margin: 1.75rem 0 2.25rem; }
+.requires-inline ul { flex-direction: row; flex-wrap: wrap; gap: .5rem 1rem; }
+@media (min-width: 1280px) { .requires-inline { display: none; } }
+
+/* Collapsible category groups in the sidebar, chevron on the right */
 .sidebar-group summary {
   display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer;
-  padding: .4rem .5rem; border-radius: .25rem; font-size: .875rem; font-weight: 700; color: var(--level);
+  padding: .4rem .5rem; border-radius: .25rem; font-size: .875rem; font-weight: 700; color: var(--cat);
 }
 .sidebar-group summary::-webkit-details-marker { display: none; }
 .sidebar-group summary:hover { background: rgb(128 128 128 / .12); }
@@ -161,9 +181,9 @@ html:has(#formula-popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /
 .sidebar-group[open] summary::after { transform: rotate(135deg); }
 .sidebar-group > ul { margin: .25rem 0 0 .75rem; padding-left: .5rem; border-left: 1px solid rgb(128 128 128 / .25); }
 
-/* Related link: takes the colour of the target page's knowledge level on hover */
+/* Related link: takes the colour of the target page's category on hover */
 .formulas td a { transition: color .2s; }
-.formulas td a.leveled:hover { color: var(--level); }
+.formulas td a.cat:hover { color: var(--cat); }
 
 /* Component reference */
 .components { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
@@ -216,12 +236,13 @@ body { background: transparent; }
 .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .blobs i { position: absolute; opacity: 0; }
 /* Strength of the colours, see js/background.js */
-.blobs { --blob-alpha: .32; }
-.dark .blobs { --blob-alpha: .26; }
+.blobs { --blob-alpha: .2; }   /* strength of the colour in light mode */
+.dark .blobs { --blob-alpha: .2; }
 /* The blur sits on the layer: on a single symbol its mask would cut it off again */
-.floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(2px); }
+.floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(3px); }
+.dark .floaters i { background-color: rgb(255 255 255 / .16); }
 .floaters i {
-  position: absolute; opacity: 0; background-color: currentColor;
+  position: absolute; opacity: 0; background-color: rgb(0 0 0 / .4);
   mask-position: center; mask-repeat: no-repeat; mask-size: contain;
 }
 /* With reduced motion the background is a still image of the colour blobs */
@@ -269,12 +290,12 @@ html:not(.dark) #formula-popup::backdrop { background: rgb(0 0 0 / .35); }
 #formula-popup .units td:last-child { padding-right: 0; }
 
 /* Water picture: flowing water in a pipe */
-.circuit .water { fill: rgb(56 189 248 / .28); }
-.circuit .pump { fill: #fff; }
-.dark .circuit .pump { fill: #111; }
-.circuit .flow { stroke: #38bdf8; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; animation: water-flow 1s linear infinite; }
+.diagram .water { fill: rgb(56 189 248 / .28); }
+.diagram .pump { fill: #fff; }
+.dark .diagram .pump { fill: #111; }
+.diagram .flow { stroke: #38bdf8; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; animation: water-flow 1s linear infinite; }
 @keyframes water-flow { to { stroke-dashoffset: -24; } }
-@media (prefers-reduced-motion: reduce) { .circuit .flow { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .diagram .flow { animation: none; } }
 
 /* The popup and the darkened page behind it fade in and out. display and overlay switch at the end
    of the fade, so the closing popup stays visible until then. */
@@ -367,7 +388,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 /* The related page is always in the popup; narrow screens drop its table column */
 #formula-popup .related { margin-top: 1.5rem; }
 #formula-popup .related a { text-decoration: underline; text-underline-offset: 3px; }
-#formula-popup .related a:hover { color: var(--level, inherit); }
+#formula-popup .related a:hover { color: var(--cat, inherit); }
 @media (max-width: 599px) {
   .formulas section table { min-width: 0; }
   .formulas .c-name { width: 45%; }
@@ -378,8 +399,8 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   .formulas section table thead th:nth-child(2), .formulas section table td:nth-child(2) { border-right-width: 0; }
 }
 
-/* No dividing line below the navbar (Hextra draws it as a shadow) */
-.hextra-nav-container-blur { box-shadow: none !important; }
+/* A grey 1px line below the navbar, on every screen width and in both themes, in place of Hextra's shadow */
+.hextra-nav-container-blur { box-shadow: none !important; border-bottom: 1px solid rgb(128 128 128 / .3); }
 
 /* A long equation scrolls on its own instead of widening the page */
 .content .katex-display:not(#formula-popup *) { overflow: auto hidden; padding-block: .25rem; scrollbar-width: thin; }
@@ -434,14 +455,14 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 #formula-popup .edge-left { --towards: left; }
 #formula-popup .edge-right { --towards: right; }
 
-/* Frosted glass for tiles, tables and boxes: what is behind them is blurred strongly, under a light tint.
+/* Frosted glass for tiles, tables and boxes: what is behind them shows through diffusely, under a very light tint.
    The tint is a variable, so that no selector for light mode can override dark mode. */
-html { --glass: rgb(255 255 255 / .4); }
-html.dark { --glass: rgb(255 255 255 / .06); }
+html { --glass: rgb(255 255 255 / .1); }
+html.dark { --glass: rgb(255 255 255 / .02); }
 .tile, .card, .component, .formulas section table, .content .table-wrap, .content details, .hextra-callout,
 #formula-search {
   background-color: var(--glass) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(170%); backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(9px) saturate(160%); backdrop-filter: blur(9px) saturate(160%);
 }
 
 /* Nothing in the units table wraps, the popup scrolls sideways instead */
@@ -462,3 +483,84 @@ html:not(.dark) #formula-popup {
 
 /* Solution blocks: no grey bar behind the title on hover */
 .content details > summary:hover { background: transparent; }
+
+/* Between 1060px and 1199px the menu titles and the search field only fit a little smaller */
+@media (min-width: 1060px) and (max-width: 1199px) {
+  .hextra-nav-container nav > a[class*="md:inline-flex"] { font-size: .875rem; padding-inline: .25rem; }
+  .hextra-nav-container .hextra-search-trigger { width: 9rem; }
+  .hextra-nav-container .hextra-search-trigger-kbd { display: none; }
+}
+
+/* The home page has no side columns; the tiles get the whole width */
+@media (min-width: 1060px) {
+  body:has(.home) :is(.hextra-sidebar-container, .hextra-toc) { display: none; }
+}
+
+/* color squares of the resistor color code */
+.swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.5em;
+  vertical-align: -0.05em;
+  border: 1px solid rgb(128 128 128 / 0.7);
+  border-radius: 2px;
+}
+.swatch-schwarz { background: #000; }
+.swatch-braun { background: #7b4a1e; }
+.swatch-rot { background: #d62828; }
+.swatch-orange { background: #f77f00; }
+.swatch-gelb { background: #ffd60a; }
+.swatch-grün { background: #2a9d3f; }
+.swatch-blau { background: #1d6fd1; }
+.swatch-violett { background: #7b2cbf; }
+.swatch-grau { background: #8d8d8d; }
+.swatch-weiß { background: #fff; }
+.swatch-gold { background: #c9a227; }
+.swatch-silber { background: #c0c5cc; }
+.swatch-kein-ring { border-style: dashed; }
+
+/* Arrow heads of voltages and currents are solid */
+.diagram .voltage .head { fill: #2563eb; stroke: none; }
+.diagram .current .head { fill: #dc2626; stroke: none; }
+.dark .diagram .voltage .head { fill: #60a5fa; }
+.dark .diagram .current .head { fill: #f87171; }
+
+/* Previous and next page below theory pages */
+.pager { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
+.pager a { flex: 1 1 14rem; max-width: calc(50% - .375rem); padding: .8rem 1rem; border: 1px solid rgb(128 128 128 / .3); border-radius: .75rem; font-weight: 600; text-decoration: none; color: inherit; }
+.pager a:hover { border-color: var(--cat, rgb(128 128 128 / .7)); }
+.pager span { display: block; font-size: .8rem; font-weight: 400; opacity: .7; }
+.pager-next { margin-left: auto; text-align: right; }
+@media (max-width: 640px) { .pager a { flex-basis: 100%; max-width: 100%; } }
+@media print { .pager { display: none; } }
+
+/* Formula tables: long German words break at syllables instead of running into the next column */
+.formulas td { hyphens: auto; overflow-wrap: break-word; }
+.formulas input { text-overflow: ellipsis; }
+@media (min-width: 600px) {
+  .formulas .c-name { width: 32%; }
+  .formulas .c-formula { width: 40%; }
+  .formulas .c-related { width: 28%; }
+}
+/* Narrow screens: the name stands above its formula, both get the full width */
+@media (max-width: 599px) {
+  .formulas section table, .formulas section tbody:not([hidden]), .formulas section tr:not([hidden]) { display: block; }
+  .formulas section :is(colgroup, thead) { display: none; }
+  .formulas section table :is(th, td) { display: block; width: auto; border-width: 0; }
+  .formulas section table td:nth-child(3) { display: none; }
+  .formulas section table tr { border-bottom: 1px solid rgb(128 128 128 / .3); }
+  .formulas section table tbody:last-child tr:last-child { border-bottom: 0; }
+  .formulas section table td:nth-child(1) { padding-bottom: 0; }
+  .formulas section table td:nth-child(2) { overflow-x: auto; overflow-y: hidden; }
+}
+
+/* Space above the title of a page */
+#content > h1 { margin-top: 2rem; }
+
+/* The search field of the formula collection in use: a thin black line (white in dark mode) and nothing else */
+#formula-search:is(:focus, :focus-visible) { border: 1px solid #000 !important; outline: none !important; box-shadow: none !important; --tw-ring-shadow: 0 0 #0000; }
+.dark #formula-search:is(:focus, :focus-visible) { border-color: #fff !important; }
+
+/* The still colour picture (reduced motion) belongs to the main page, too */
+html:not(.home) body::before { display: none; }

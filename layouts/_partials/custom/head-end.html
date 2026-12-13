@@ -1,5 +1,5 @@
-{{- /* Theory pages: the sidebar sits at the window edge, content is at most 750px wide, level badge sits right below the title */ -}}
-{{- if and .IsPage (in (slice "electronics-theory" "digital-technology" "network-technology") .Section) }}
+{{- /* Theory pages: the sidebar sits at the window edge, content is at most 750px wide and starts right below the title */ -}}
+{{- if and .IsPage (in (slice "electronics-theory" "measurement-technology" "digital-technology" "network-technology") .Section) }}
 <style>
   @media (min-width: 768px) {
     :root { --hextra-max-page-width: 100%; --hextra-max-content-width: 750px; }

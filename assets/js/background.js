@@ -8,6 +8,58 @@
   const OFF = 'background-off'; // remembered by the browser
   const root = document.documentElement;
 
+  // The colour blobs belong to the main page: they fade out on other pages and back in on the way home.
+  // When a page is left, their opacity and the direction they are moving in are kept per tab. The next
+  // page lets them coast on softly in that direction, waits, and then fades to what it wants.
+  const home = location.pathname === '/';
+  const BLOB_STATE = 'background-blob-state';
+  const FADE = 3000; // for the whole way from invisible to full
+  const WAIT = 100;
+  const COAST = 500, COAST_WAY = 0.1;
+  const target = home ? 1 : 0;
+  const storedState = () => JSON.parse(sessionStorage.getItem(BLOB_STATE)) ?? { opacity: 0, direction: 0 };
+  let from = storedState(); // only for the first picture of this page, see show()
+  let blobLayer = null;
+  let direction = () => 0; // where the running fade is heading right now: -1, 0 or 1
+  root.classList.toggle('home', home);
+
+  function fadeBlobs(layer, start) {
+    for (const animation of layer.getAnimations()) animation.cancel();
+    direction = () => 0;
+    if (start.opacity === target && !start.direction) {
+      if (!target) layer.remove();
+      return;
+    }
+    const coast = start.direction ? COAST : 0;
+    const peak = Math.min(1, Math.max(0, start.opacity + start.direction * COAST_WAY));
+    const duration = coast + WAIT + FADE * Math.abs(target - peak);
+    const fade = layer.animate(
+      [
+        { opacity: start.opacity, offset: 0, easing: 'cubic-bezier(.33, 1, .68, 1)' }, // slows to a stop
+        { opacity: peak, offset: coast / duration },
+        { opacity: peak, offset: (coast + WAIT) / duration, easing: 'ease-in-out' },
+        { opacity: target, offset: 1 },
+      ],
+      { duration, fill: 'both' },
+    );
+    direction = () => {
+      const time = fade.currentTime;
+      if (time < coast) return start.direction;
+      return time > coast + WAIT && time < duration ? Math.sign(target - peak) : 0;
+    };
+    if (!target) fade.onfinish = () => layer.remove();
+  }
+
+  addEventListener('pagehide', () => {
+    const shown = blobLayer?.isConnected;
+    const opacity = shown ? Number(getComputedStyle(blobLayer).opacity) : 0;
+    sessionStorage.setItem(BLOB_STATE, JSON.stringify({ opacity, direction: shown ? direction() : 0 }));
+  });
+  // A page brought back by the browser's history does not run this script again
+  addEventListener('pageshow', (event) => {
+    if (event.persisted && blobLayer?.isConnected) fadeBlobs(blobLayer, storedState());
+  });
+
   let seed, start;
 
   // Seeded random numbers (mulberry32): same key, same sequence
@@ -46,9 +98,12 @@
       },
     },
     {
-      name: 'floaters', every: 4.2, seconds: [18, 33], opacity: 0.16,
+      name: 'floaters', every: 3.7, seconds: [18, 33], opacity: 1, fade: 0.35, // how faint they are is set per theme in custom.css
       look(el, random) {
-        el.style.width = el.style.height = `${random(3, 7)}rem`;
+        // The smaller half of the sizes comes up twice as often as the larger one
+        const size = random() < 2 / 3 ? random(2.5, 8.25) : random(8.25, 14);
+        el.style.width = el.style.height = `${size}rem`;
+        el.style.filter = `opacity(${random(0.8, 1)})`; // each one a little differently faint
         el.style.left = `${random(0, 92)}vw`;
         el.style.top = `${random(10, 90)}vh`;
         el.style.maskImage = `url("${symbols[Math.floor(random(0, symbols.length))]}")`;
@@ -71,6 +126,8 @@
     ({ seed, start } = saved);
 
     const parts = kinds.map((kind, index) => {
+      const blobs = kind.name === 'blobs';
+      if (blobs && !target && !from.opacity && !from.direction) return null;
       const layer = document.body.appendChild(document.createElement('div'));
       layer.className = kind.name;
       layer.setAttribute('aria-hidden', 'true');
@@ -97,11 +154,13 @@
           const el = document.createElement('i');
           const at = kind.look(el, random, n);
           layer.append(el);
+          const fade = kind.fade ?? 0.2;
           const flight = el.animate(
             [
               { transform: at(0), opacity: 0 },
-              { transform: at(0.2), opacity: kind.opacity, offset: 0.2 },
-              { transform: at(0.8), opacity: kind.opacity, offset: 0.8 },
+              // Part of the flight spent fading in, and the same again fading out
+              { transform: at(fade), opacity: kind.opacity, offset: fade },
+              { transform: at(1 - fade), opacity: kind.opacity, offset: 1 - fade },
               { transform: at(1), opacity: 0 },
             ],
             { duration: seconds * 1000 },
@@ -112,8 +171,14 @@
       }
 
       update();
-      return { layer, timer: setInterval(update, 1000) };
-    });
+      const timer = setInterval(update, 1000);
+      if (blobs) {
+        blobLayer = layer;
+        if (!fresh) fadeBlobs(layer, from);
+        from = { opacity: target, direction: 0 }; // switching the background off and on again starts settled
+      }
+      return { layer, timer };
+    }).filter(Boolean);
 
     return () => {
       for (const { layer, timer } of parts) {
@@ -126,7 +191,7 @@
   // Switch in the navigation bar
   const icon =
     '<svg height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<circle cx="9" cy="9" r="6"/><circle cx="16" cy="16" r="5"/><path class="slash" d="M3 21L21 3"/></svg>';
+    '<path d="M10 4l1.9 5.1L17 11l-5.1 1.9L10 18l-1.9-5.1L3 11l5.1-1.9z"/><path d="M19 3v5M16.500 5.500h5M18 16v4M16 18h4"/><path class="slash" d="M3 21L21 3"/></svg>';
   let off = localStorage.getItem(OFF) === '1';
   let hide = null;
 

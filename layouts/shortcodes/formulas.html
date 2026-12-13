@@ -85,7 +85,7 @@
         {{- $related := dict -}}
         {{- with .related -}}
           {{- $target := partial "theory-page.html" . -}}
-          {{- with $target }}{{ $related = dict "url" .RelPermalink "title" .LinkTitle "level" .Params.level }}{{ end -}}
+          {{- with $target }}{{ $related = dict "url" .RelPermalink "title" .LinkTitle "category" (partial "category.html" .) }}{{ end -}}
         {{- end -}}
         {{- $popupData = merge $popupData (dict $id (dict "related" $related "name" .name "formula" .formula "expanded" .expanded "description" .description "rearrangements" .rearrangements "variables" $variables)) }}
         <tr id="{{ $id }}" data-search="{{ delimit (slice .name $topic $group (.keywords | default "") $search) " " }}">
@@ -95,7 +95,7 @@
           {{- /* KaTeX layout instead of the browser's MathML: the sum sign gets its full size */}}
           <td>{{ transform.ToMath $tex (dict "output" "htmlAndMathml") }}</td>
           <td>
-            {{- with $related.url }}<a{{ with $related.level }} class="leveled level-{{ . }}"{{ end }} href="{{ . }}">{{ $related.title }}</a>{{ end -}}
+            {{- with $related.url }}<a{{ with $related.category }} class="cat cat-{{ . }}"{{ end }} href="{{ . }}">{{ $related.title }}</a>{{ end -}}
           </td>
         </tr>
         {{- end }}

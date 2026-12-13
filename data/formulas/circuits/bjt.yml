@@ -1,0 +1,43 @@
+title: Bipolartransistor
+order: 4
+
+variables:
+  IC: { tex: 'I_C', name: 'Kollektorstrom', unit: ampere }
+  IB: { tex: 'I_B', name: 'Basisstrom', unit: ampere }
+  IE: { tex: 'I_E', name: 'Emitterstrom', unit: ampere }
+  B: { tex: 'B', name: 'Stromverstärkung', unit: none }
+  ue: { tex: '\ddot{u}', name: 'Übersteuerungsfaktor', unit: none }
+  RB: { tex: 'R_B', name: 'Basiswiderstand', unit: ohm }
+  RE: { tex: 'R_E', name: 'Emitterwiderstand', unit: ohm }
+  UB: { tex: 'U_B', name: 'Steuerspannung', unit: volt }
+  UBE: { tex: 'U_{BE}', name: 'Basis-Emitter-Spannung', unit: volt }
+
+formulas:
+  - id: bjt-gain
+    name: 'Stromverstärkung'
+    formula: '«IC» = «B» \cdot «IB»'
+    description: 'Ein kleiner Basisstrom steuert den Kollektorstrom.'
+    rearrangements:
+      - tex: '«IB» = \frac{«IC»}{«B»}'
+        text: 'Basisstrom'
+    related: electronics-theory/bipolar-transistor
+  - id: bjt-emitter-current
+    name: 'Emitterstrom'
+    formula: '«IE» = «IC» + «IB»'
+    description: 'Am Emitter fließen beide Ströme zusammen.'
+    related: electronics-theory/bipolar-transistor
+  - id: bjt-overdrive
+    name: 'Basisstrom beim Schalten'
+    formula: '«IB» = «ue» \cdot \frac{«IC»}{«B»}'
+    description: 'Mit Übersteuerung 2 bis 3 schaltet der Transistor sicher durch.'
+    related: electronics-theory/transistor-switch
+  - id: bjt-base-resistor
+    name: 'Basiswiderstand'
+    formula: '«RB» = \frac{«UB» - «UBE»}{«IB»}'
+    description: 'U_BE ist etwa 0,7 V.'
+    related: electronics-theory/transistor-switch
+  - id: bjt-current-source
+    name: 'Strom der Transistor-Stromquelle'
+    formula: '«IC» \approx \frac{«UB» - «UBE»}{«RE»}'
+    description: 'Unabhängig von der Stromverstärkung.'
+    related: electronics-theory/transistor-current-source

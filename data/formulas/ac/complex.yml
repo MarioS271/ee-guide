@@ -1,0 +1,35 @@
+title: Komplexe Zahlen
+order: 3
+
+variables:
+  r: { tex: 'r', name: 'Betrag', unit: none }
+  a: { tex: 'a', name: 'Realteil', unit: none }
+  b: { tex: 'b', name: 'Imaginärteil', unit: none }
+  phi: { tex: '\varphi', name: 'Winkel', unit: radian }
+
+formulas:
+  - id: complex-magnitude
+    name: 'Betrag'
+    formula: '«r» = \sqrt{«a»^2 + «b»^2}'
+    description: 'Länge des Zeigers zu a + jb.'
+    related: electronics-theory/complex-numbers
+  - id: complex-angle
+    name: 'Winkel'
+    formula: '«phi» = \arctan\frac{«b»}{«a»}'
+    description: 'Für a < 0 müssen 180° dazugerechnet werden.'
+    related: electronics-theory/complex-numbers
+  - id: complex-real
+    name: 'Realteil'
+    formula: '«a» = «r» \cdot \cos «phi»'
+    description: 'Aus der Polarform.'
+    related: electronics-theory/complex-numbers
+  - id: complex-imaginary
+    name: 'Imaginärteil'
+    formula: '«b» = «r» \cdot \sin «phi»'
+    description: 'Aus der Polarform.'
+    related: electronics-theory/complex-numbers
+  - id: euler
+    name: 'Eulersche Gleichung'
+    formula: 'e^{j «phi»} = \cos «phi» + j \sin «phi»'
+    description: 'Verbindet Exponential- und Komponentenform.'
+    related: electronics-theory/complex-numbers

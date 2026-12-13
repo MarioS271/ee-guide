@@ -1,0 +1,48 @@
+title: Elektrisches Feld
+order: 1
+
+variables:
+  F: { tex: 'F', name: 'Kraft', unit: newton }
+  E: { tex: 'E', name: 'elektrische Feldstärke', unit: volt_per_meter }
+  Q: { tex: 'Q', name: 'Ladung', unit: coulomb }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  d: { tex: 'd', name: 'Abstand', unit: meter }
+  D: { tex: 'D', name: 'elektrische Flussdichte', unit: coulomb_per_square_meter }
+  eps: { tex: '\varepsilon', name: 'Permittivität', unit: farad_per_meter }
+  Q1: { tex: 'Q_1', name: 'Ladung 1', unit: coulomb }
+  Q2: { tex: 'Q_2', name: 'Ladung 2', unit: coulomb }
+  a: { tex: 'a', name: 'Abstand der Ladungen', unit: meter }
+  w_e: { tex: 'w', name: 'Energiedichte', unit: joule_per_cubic_meter }
+
+formulas:
+  - id: field-force
+    name: 'Kraft im elektrischen Feld'
+    formula: '«F» = «E» \cdot «Q»'
+    description: 'Kraft auf eine Ladung in einem Feld.'
+    rearrangements:
+      - tex: '«E» = \frac{«F»}{«Q»}'
+        text: 'Feldstärke'
+    related: electronics-theory/capacitor
+  - id: field-strength
+    name: 'Feldstärke im Plattenfeld'
+    formula: '«E» = \frac{«U»}{«d»}'
+    description: 'Gilt im homogenen Feld zwischen zwei parallelen Platten.'
+    rearrangements:
+      - tex: '«U» = «E» \cdot «d»'
+        text: 'Spannung'
+    related: electronics-theory/capacitor
+  - id: flux-density
+    name: 'Elektrische Flussdichte'
+    formula: '«D» = «eps» \cdot «E»'
+    description: 'Zusammenhang zwischen Flussdichte und Feldstärke. ε = ε₀ · εr.'
+    related: electronics-theory/capacitor
+  - id: coulomb-law
+    name: 'Coulombsches Gesetz'
+    formula: '«F» = \frac{«Q1» \cdot «Q2»}{4 \pi «eps» \cdot «a»^2}'
+    description: 'Kraft zwischen zwei Punktladungen.'
+    related: electronics-theory/capacitor
+  - id: energy-density
+    name: 'Energiedichte'
+    formula: '«w_e» = \frac{«eps» \cdot «E»^2}{2}'
+    description: 'Gespeicherte Energie je Volumen im elektrischen Feld.'
+    related: electronics-theory/capacitor

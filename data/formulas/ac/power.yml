@@ -1,0 +1,41 @@
+title: Leistung
+order: 6
+
+variables:
+  P: { tex: 'P', name: 'Wirkleistung', unit: watt }
+  Q: { tex: 'Q', name: 'Blindleistung', unit: var }
+  S: { tex: 'S', name: 'Scheinleistung', unit: volt_ampere }
+  U: { tex: 'U', name: 'Spannung', unit: volt }
+  I: { tex: 'I', name: 'Stromstärke', unit: ampere }
+  phi: { tex: '\varphi', name: 'Phasenwinkel', unit: radian }
+  lam: { tex: '\lambda', name: 'Leistungsfaktor', unit: none }
+
+formulas:
+  - id: active-power
+    name: 'Wirkleistung'
+    formula: '«P» = «U» \cdot «I» \cdot \cos «phi»'
+    description: 'Tatsächlich umgesetzte Leistung.'
+    related: electronics-theory/ac-power
+  - id: reactive-power
+    name: 'Blindleistung'
+    formula: '«Q» = «U» \cdot «I» \cdot \sin «phi»'
+    description: 'Pendelt zwischen Quelle und Speicher.'
+    related: electronics-theory/ac-power
+  - id: apparent-power
+    name: 'Scheinleistung'
+    formula: '«S» = «U» \cdot «I»'
+    description: 'Belastet die Leitung.'
+    related: electronics-theory/ac-power
+  - id: power-triangle
+    name: 'Leistungsdreieck'
+    formula: '«S» = \sqrt{«P»^2 + «Q»^2}'
+    description: 'Zusammenhang der drei Leistungen.'
+    rearrangements:
+      - tex: '«Q» = \sqrt{«S»^2 - «P»^2}'
+        text: 'Blindleistung'
+    related: electronics-theory/ac-power
+  - id: power-factor
+    name: 'Leistungsfaktor'
+    formula: '«lam» = \frac{|«P»|}{«S»}'
+    description: 'Bei Sinusgrößen gleich cos φ.'
+    related: electronics-theory/ac-power

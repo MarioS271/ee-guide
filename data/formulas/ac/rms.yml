@@ -1,0 +1,23 @@
+title: Effektivwert
+order: 2
+
+variables:
+  U: { tex: 'U', name: 'Effektivwert', unit: volt }
+  N: { tex: 'N', name: 'Anzahl Abtastwerte', unit: none }
+  ui: { tex: 'u_i', name: 'Abtastwert', unit: volt }
+  Udc: { tex: 'U_{DC}', name: 'Gleichanteil', unit: volt }
+  Us: { tex: '\hat{U}', name: 'Scheitelwert', unit: volt }
+
+formulas:
+  - id: rms-samples
+    name: 'Effektivwert aus Abtastwerten'
+    formula: '«U» = \sqrt{\frac{1}{«N»} \sum_{i=1}^{N} «ui»^2}'
+    expanded: 'U = \sqrt{\frac{u_1^2 + u_2^2 + \dots + u_N^2}{N}}'
+    description: 'Wurzel aus dem Mittelwert der Quadrate.'
+    related: electronics-theory/rms
+    keywords: RMS
+  - id: rms-offset
+    name: 'Effektivwert mit Gleichanteil'
+    formula: '«U» = \sqrt{«Udc»^2 + \left(\frac{«Us»}{\sqrt{2}}\right)^2}'
+    description: 'Sinus, der auf einer Gleichspannung sitzt.'
+    related: electronics-theory/rms
