@@ -98,7 +98,7 @@
       },
     },
     {
-      name: 'floaters', every: 3.7, seconds: [18, 33], opacity: 1, fade: 0.35, // how faint they are is set per theme in custom.css
+      name: 'floaters', every: 2.4, seconds: [18, 33], opacity: 1, fade: 0.35, // how faint they are is set per theme in custom.css
       look(el, random) {
         // The smaller half of the sizes comes up twice as often as the larger one
         const size = random() < 2 / 3 ? random(2.5, 8.25) : random(8.25, 14);

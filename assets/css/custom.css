@@ -29,7 +29,7 @@
 .tile {
   grid-column: span 2; aspect-ratio: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
-  border: 1px solid rgb(128 128 128 / .35); border-radius: 1rem; padding: .25rem;
+  border: 1px solid rgb(128 128 128 / .35); border-radius: 1.5rem; padding: .25rem;
   font-size: 1.2rem; font-weight: 600; text-align: center; transition: border-color .15s, transform .15s;
 }
 .tile:nth-child(5):nth-last-child(2) { grid-column: 3 / span 2; }
@@ -211,7 +211,7 @@ h2.category.cat { color: var(--cat); }
 /* ---- Frosted glass ----
    Translucent, blurred surfaces above faint colour glows. The glows give the blur something to show. */
 html { background-color: #fff; }
-html.dark { background-color: #111; }
+html.dark { background-color: #191919; }
 body { background: transparent; }
 .tile, .card, .component, .formulas section table {
   background-color: rgb(255 255 255 / .45);
@@ -223,7 +223,7 @@ body { background: transparent; }
   background-color: rgb(255 255 255 / .65) !important;
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
 }
-.dark .hextra-nav-container-blur { background-color: rgb(17 17 17 / .65) !important; }
+.dark .hextra-nav-container-blur { background-color: rgb(25 25 25 / .65) !important; }
 
 #formula-popup {
   background: color-mix(in srgb, var(--popup-bg) 78%, transparent);
@@ -240,7 +240,7 @@ body { background: transparent; }
 .dark .blobs { --blob-alpha: .2; }
 /* The blur sits on the layer: on a single symbol its mask would cut it off again */
 .floaters { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; filter: blur(3px); }
-.dark .floaters i { background-color: rgb(255 255 255 / .16); }
+.dark .floaters i { background-color: rgb(255 255 255 / .26); }
 .floaters i {
   position: absolute; opacity: 0; background-color: rgb(0 0 0 / .4);
   mask-position: center; mask-repeat: no-repeat; mask-size: contain;
@@ -292,7 +292,7 @@ html:not(.dark) #formula-popup::backdrop { background: rgb(0 0 0 / .35); }
 /* Water picture: flowing water in a pipe */
 .diagram .water { fill: rgb(56 189 248 / .28); }
 .diagram .pump { fill: #fff; }
-.dark .diagram .pump { fill: #111; }
+.dark .diagram .pump { fill: #191919; }
 .diagram .flow { stroke: #38bdf8; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 22; animation: water-flow 1s linear infinite; }
 @keyframes water-flow { to { stroke-dashoffset: -24; } }
 @media (prefers-reduced-motion: reduce) { .diagram .flow { animation: none; } }
@@ -344,7 +344,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
     background: #fff; overscroll-behavior: contain; transform: translate3d(0, -100%, 0); visibility: hidden;
     transition: transform .4s cubic-bezier(.52, .16, .04, 1), visibility .4s;
   }
-  .dark .hextra-sidebar-container { background: #111; }
+  .dark .hextra-sidebar-container { background: #191919; }
   body:has(.hextra-hamburger-menu svg.open) { overflow: hidden; }
   body:has(.hextra-hamburger-menu svg.open) .hextra-sidebar-container { transform: none; visibility: visible; }
 
@@ -364,7 +364,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
     display: flex; align-items: center; justify-content: center; text-align: center;
     font-size: 1.05rem; font-weight: 600; background: #fff; color: #0f172a;
   }
-  .dark body::after { background: #111; color: #f1f5f9; }
+  .dark body::after { background: #191919; color: #f1f5f9; }
 }
 
 /* The search field stays a field down to 600px; Hextra shrinks it to an icon below 768px already */
@@ -564,3 +564,52 @@ html:not(.dark) #formula-popup {
 
 /* The still colour picture (reduced motion) belongs to the main page, too */
 html:not(.home) body::before { display: none; }
+
+/* ---- Navbar: grotesk type, centred menu, round outlined controls ---- */
+@font-face {
+  font-family: "Hanken Grotesk"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+:root { --hextra-navbar-height: 4.25rem; --nav-line: rgb(128 128 128 / .25); }
+.hextra-nav-container nav { font-family: "Hanken Grotesk", system-ui, sans-serif; gap: .5rem; padding-inline: 1.75rem; }
+.hextra-nav-container nav > a:first-child span { font-size: 1.2rem; font-weight: 700; letter-spacing: .01em; }
+.hextra-nav-container nav > a[class*="md:inline-flex"] {
+  margin: 0; padding: .5rem .7rem; font-size: 1rem; font-weight: 500; letter-spacing: .005em;
+  color: #1f2937; border-radius: 999px; transition: background-color .15s;
+}
+.dark .hextra-nav-container nav > a[class*="md:inline-flex"] { color: #ececec; }
+.hextra-nav-container nav > a[class*="md:inline-flex"]:hover,
+.hextra-nav-container nav > a[class*="md:inline-flex"][class*="hx:font-medium"] { background-color: rgb(128 128 128 / .12); }
+.hextra-nav-container .hextra-search-trigger {
+  height: 2.5rem; border-radius: 999px; border: 1px solid var(--nav-line);
+  background: transparent; font-family: inherit; font-weight: 500; transition: background-color .15s;
+}
+.hextra-nav-container .hextra-theme-toggle {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; flex: none;
+  border-radius: 999px; border: 1px solid var(--nav-line); transition: background-color .15s;
+}
+.hextra-nav-container :is(.hextra-search-trigger, .hextra-theme-toggle):hover { background-color: rgb(128 128 128 / .12); }
+.hextra-nav-container .hextra-theme-toggle svg { width: 1.2rem; height: 1.2rem; }
+/* With the burger menu, search and theme toggle look like the burger button: no border, small radius */
+@media (max-width: 1059px) {
+  .hextra-nav-container :is(.hextra-search-trigger, .hextra-theme-toggle) { border: 0; }
+  .hextra-nav-container :is(.hextra-search-trigger, .hextra-theme-toggle, .hextra-hamburger-menu) { border-radius: .375rem; transition: background-color .15s; }
+  .hextra-nav-container .hextra-theme-toggle { width: 2rem; height: 2rem; }
+  .hextra-nav-container .hextra-theme-toggle svg { width: 1.5rem; height: 1.5rem; }
+  .hextra-nav-container :is(.hextra-search-trigger, .hextra-theme-toggle, .hextra-hamburger-menu):hover { background-color: rgb(128 128 128 / .15); }
+}
+@media (max-width: 599px) {
+  .hextra-nav-container .hextra-search-trigger { justify-content: center; width: 2rem; height: 2rem; padding: 0; }
+  .hextra-nav-container .hextra-search-trigger-icon { width: 1.5rem; height: 1.5rem; opacity: 1; }
+}
+@media (min-width: 600px) and (max-width: 1059px) {
+  .hextra-nav-container .hextra-search-trigger { background-color: rgb(128 128 128 / .1) !important; }
+  .hextra-nav-container .hextra-search-trigger:hover { background-color: rgb(128 128 128 / .15) !important; }
+}
+@media (min-width: 1060px) and (max-width: 1339px) {
+  .hextra-nav-container nav { gap: .125rem; padding-inline: 1rem; }
+  .hextra-nav-container nav > a:first-child span { display: none; }
+  .hextra-nav-container nav > a[class*="md:inline-flex"] { font-size: .9375rem; padding-inline: .45rem; }
+  .hextra-nav-container .hextra-search-trigger { width: 2.5rem; padding: 0; justify-content: center; }
+  .hextra-nav-container .hextra-search-trigger :is(.hextra-search-trigger-label, .hextra-search-trigger-kbd) { display: none; }
+}
